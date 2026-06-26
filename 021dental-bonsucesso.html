@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>021 Dental Bonsucesso | Amil · Hapvida · Metlife · Unimed e Mais</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #002D74;
+      --blue: #0057C8;
+      --sky: #3B9EFF;
+      --light-bg: #F4F7FF;
+      --white: #FFFFFF;
+      --text: #0D1B35;
+      --muted: #5A6B8A;
+      --border: #D8E3F5;
+      --success: #00B86B;
+      --font: 'Inter', -apple-system, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--white);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 0 60px;
+      height: 72px;
+      display: flex; align-items: center; justify-content: space-between;
+      box-shadow: 0 2px 20px rgba(0,45,116,0.06);
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 20px; font-weight: 800; color: var(--navy);
+      letter-spacing: -0.5px;
+    }
+    .nav-logo-badge {
+      background: var(--navy);
+      color: white;
+      width: 36px; height: 36px;
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px; font-weight: 800;
+    }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a { color: var(--muted); font-size: 14px; text-decoration: none; font-weight: 500; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--navy); }
+    .nav-cta {
+      background: var(--blue);
+      color: white;
+      padding: 10px 24px;
+      border-radius: 6px;
+      font-size: 14px; font-weight: 600;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .nav-cta:hover { background: var(--navy); }
+
+    /* HERO */
+    .hero {
+      padding: 120px 60px 80px;
+      background: var(--white);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: #E8F0FF;
+      color: var(--blue);
+      font-size: 12px; font-weight: 600; letter-spacing: 0.5px;
+      padding: 6px 14px; border-radius: 20px;
+      margin-bottom: 24px;
+    }
+    .hero-tag::before { content: '✓'; background: var(--blue); color: white; width: 16px; height: 16px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 10px; }
+    .hero h1 {
+      font-size: clamp(36px, 4.5vw, 58px);
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--text);
+      letter-spacing: -1.5px;
+      margin-bottom: 20px;
+    }
+    .hero h1 span { color: var(--blue); }
+    .hero p {
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 460px;
+      margin-bottom: 40px;
+      line-height: 1.7;
+    }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 48px; }
+    .btn-primary {
+      background: var(--blue);
+      color: white;
+      padding: 15px 28px;
+      border-radius: 8px;
+      font-size: 15px; font-weight: 600;
+      text-decoration: none;
+      display: inline-flex; align-items: center; gap: 8px;
+      transition: all 0.2s;
+      border: 2px solid var(--blue);
+    }
+    .btn-primary:hover { background: var(--navy); border-color: var(--navy); }
+    .btn-outline {
+      background: transparent;
+      color: var(--navy);
+      padding: 15px 28px;
+      border-radius: 8px;
+      font-size: 15px; font-weight: 600;
+      text-decoration: none;
+      border: 2px solid var(--border);
+      display: inline-flex; align-items: center; gap: 8px;
+      transition: all 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--navy); }
+
+    .convenios-strip {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+    }
+    .convenios-label { font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-right: 4px; }
+    .convenio-tag {
+      background: var(--light-bg);
+      border: 1px solid var(--border);
+      color: var(--navy);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 12px; font-weight: 600;
+    }
+
+    .hero-right {
+      position: relative;
+    }
+    .hero-card {
+      background: var(--light-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      margin-bottom: 16px;
+    }
+    .hero-card h3 { font-size: 18px; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+    .hero-card p { font-size: 14px; color: var(--muted); margin-bottom: 20px; }
+    .check-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .check-list li {
+      font-size: 14px; color: var(--text); font-weight: 500;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .check-list li::before {
+      content: '✓';
+      width: 20px; height: 20px;
+      background: var(--success);
+      color: white;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 700;
+      flex-shrink: 0;
+    }
+    .hero-metrics {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+    }
+    .metric {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+    }
+    .metric-num {
+      font-size: 28px; font-weight: 800; color: var(--navy);
+      letter-spacing: -1px; display: block;
+    }
+    .metric-label { font-size: 12px; color: var(--muted); font-weight: 500; }
+
+    /* CONVÊNIOS SECTION */
+    .convenios-section {
+      background: var(--navy);
+      padding: 60px;
+    }
+    .convenios-section h2 {
+      color: white;
+      font-size: 36px; font-weight: 800; letter-spacing: -1px;
+      text-align: center; margin-bottom: 12px;
+    }
+    .convenios-section p {
+      color: rgba(255,255,255,0.6);
+      text-align: center; font-size: 16px; margin-bottom: 48px;
+    }
+    .convenios-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 16px;
+      max-width: 1000px;
+      margin: 0 auto 40px;
+    }
+    .convenio-card {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 12px;
+      padding: 24px 16px;
+      text-align: center;
+      transition: all 0.2s;
+    }
+    .convenio-card:hover { background: rgba(255,255,255,0.15); transform: translateY(-2px); }
+    .convenio-card .icon { font-size: 28px; margin-bottom: 8px; display: block; }
+    .convenio-card span { font-size: 13px; font-weight: 600; color: white; }
+    .convenio-note {
+      text-align: center;
+      color: rgba(255,255,255,0.5);
+      font-size: 13px;
+    }
+
+    /* COMO FUNCIONA */
+    .how {
+      padding: 100px 60px;
+      background: var(--white);
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+    .section-badge {
+      background: #E8F0FF;
+      color: var(--blue);
+      font-size: 12px; font-weight: 700; letter-spacing: 0.5px;
+      text-transform: uppercase;
+      padding: 6px 14px; border-radius: 20px;
+      display: inline-block; margin-bottom: 16px;
+    }
+    .section-title {
+      font-size: clamp(28px, 3.5vw, 44px);
+      font-weight: 800; letter-spacing: -1px;
+      margin-bottom: 16px; color: var(--text);
+    }
+    .section-title span { color: var(--blue); }
+    .section-sub { font-size: 16px; color: var(--muted); max-width: 500px; margin-bottom: 60px; }
+
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
+    .step { position: relative; }
+    .step:not(:last-child)::after {
+      content: '→';
+      position: absolute;
+      top: 24px; right: -20px;
+      color: var(--border);
+      font-size: 20px;
+    }
+    .step-num {
+      width: 48px; height: 48px;
+      background: var(--blue);
+      color: white;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; font-weight: 800;
+      margin-bottom: 20px;
+    }
+    .step h3 { font-size: 17px; font-weight: 700; margin-bottom: 8px; }
+    .step p { font-size: 14px; color: var(--muted); line-height: 1.6; }
+
+    /* SERVIÇOS */
+    .services {
+      padding: 100px 60px;
+      background: var(--light-bg);
+    }
+    .services-inner { max-width: 1280px; margin: 0 auto; }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 60px;
+    }
+    .service-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      transition: all 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+    .service-card:hover { box-shadow: 0 16px 48px rgba(0,45,116,0.1); transform: translateY(-4px); }
+    .service-card.featured { border-color: var(--blue); }
+    .service-card.featured::before {
+      content: 'Mais Procurado';
+      position: absolute; top: 0; right: 0;
+      background: var(--blue); color: white;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.5px;
+      padding: 6px 16px;
+      border-bottom-left-radius: 8px;
+    }
+    .service-icon { font-size: 36px; margin-bottom: 20px; display: block; }
+    .service-card h3 { font-size: 18px; font-weight: 700; margin-bottom: 8px; color: var(--text); }
+    .service-card p { font-size: 14px; color: var(--muted); line-height: 1.6; margin-bottom: 20px; }
+    .service-link {
+      color: var(--blue); font-size: 13px; font-weight: 600;
+      text-decoration: none;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .service-link:hover { color: var(--navy); }
+    .service-link::after { content: '→'; }
+
+    /* DEPOIMENTOS */
+    .testimonials {
+      padding: 100px 60px;
+      background: var(--white);
+    }
+    .testimonials-inner { max-width: 1280px; margin: 0 auto; }
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 60px;
+    }
+    .testimonial-card {
+      background: var(--light-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+    }
+    .stars { color: #F6B900; font-size: 14px; letter-spacing: 2px; margin-bottom: 16px; }
+    .testimonial-text { font-size: 15px; color: var(--text); line-height: 1.7; margin-bottom: 24px; }
+    .testimonial-author { display: flex; align-items: center; gap: 12px; }
+    .author-avatar {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: var(--blue);
+      color: white;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 16px;
+    }
+    .author-name { font-weight: 700; font-size: 14px; }
+    .author-plan { font-size: 12px; color: var(--muted); }
+
+    /* CTA */
+    .cta-section {
+      padding: 80px 60px;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+      text-align: center;
+    }
+    .cta-section h2 { font-size: clamp(28px, 4vw, 48px); font-weight: 800; color: white; letter-spacing: -1px; margin-bottom: 16px; }
+    .cta-section p { font-size: 17px; color: rgba(255,255,255,0.7); margin-bottom: 40px; }
+    .cta-row { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .btn-white {
+      background: white;
+      color: var(--navy);
+      padding: 16px 32px;
+      border-radius: 8px;
+      font-size: 15px; font-weight: 700;
+      text-decoration: none;
+      display: inline-flex; align-items: center; gap: 8px;
+      transition: all 0.2s;
+    }
+    .btn-white:hover { background: var(--light-bg); }
+    .btn-wpp {
+      background: #25D366;
+      color: white;
+      padding: 16px 32px;
+      border-radius: 8px;
+      font-size: 15px; font-weight: 700;
+      text-decoration: none;
+      display: inline-flex; align-items: center; gap: 8px;
+      transition: all 0.2s;
+    }
+    .btn-wpp:hover { background: #1ebe5c; }
+
+    /* CHATBOT */
+    .chatbot-widget { position: fixed; bottom: 28px; right: 28px; z-index: 999; }
+    .chat-bubble {
+      width: 60px; height: 60px;
+      background: var(--blue);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 8px 32px rgba(0,87,200,0.4);
+      font-size: 24px;
+      transition: transform 0.2s;
+    }
+    .chat-bubble:hover { transform: scale(1.1); }
+    .chat-window {
+      position: absolute; bottom: 72px; right: 0;
+      width: 320px;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0,45,116,0.15);
+      display: none; flex-direction: column;
+    }
+    .chat-window.open { display: flex; }
+    .chat-header {
+      background: var(--navy);
+      color: white;
+      padding: 16px 20px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .chat-header-dot { width: 8px; height: 8px; background: #00ff88; border-radius: 50%; }
+    .chat-header-title { font-weight: 700; font-size: 14px; }
+    .chat-header-sub { font-size: 11px; opacity: 0.7; }
+    .chat-messages { padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+    .chat-msg {
+      background: var(--light-bg);
+      border-radius: 4px 12px 12px 12px;
+      padding: 12px 16px;
+      font-size: 13px; color: var(--text); line-height: 1.5;
+      max-width: 90%;
+    }
+    .chat-options { padding: 0 16px 16px; display: flex; flex-direction: column; gap: 8px; }
+    .chat-opt {
+      background: white; border: 1.5px solid var(--blue);
+      color: var(--blue); border-radius: 8px;
+      padding: 10px 14px; font-size: 13px; font-weight: 600;
+      text-align: left; cursor: pointer; font-family: var(--font);
+      transition: all 0.2s;
+    }
+    .chat-opt:hover { background: #E8F0FF; }
+
+    /* FOOTER */
+    footer {
+      background: var(--text);
+      padding: 60px;
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px;
+    }
+    .footer-brand .nav-logo { color: white; margin-bottom: 12px; font-size: 18px; display: flex; }
+    .footer-brand p { font-size: 14px; color: rgba(255,255,255,0.5); line-height: 1.7; }
+    footer h4 { font-size: 12px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 16px; }
+    footer ul { list-style: none; }
+    footer ul li { margin-bottom: 10px; }
+    footer ul li a { font-size: 14px; color: rgba(255,255,255,0.65); text-decoration: none; transition: color 0.2s; }
+    footer ul li a:hover { color: white; }
+    .footer-bottom {
+      background: rgba(0,0,0,0.3);
+      padding: 20px 60px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .footer-bottom p { font-size: 12px; color: rgba(255,255,255,0.4); }
+    .footer-bottom a { color: var(--sky); text-decoration: none; }
+
+    @media (max-width: 900px) {
+      nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      .hero { grid-template-columns: 1fr; padding: 100px 24px 60px; gap: 40px; }
+      .convenios-grid { grid-template-columns: repeat(3, 1fr); }
+      .how { padding: 60px 24px; }
+      .steps { grid-template-columns: 1fr 1fr; }
+      .step:not(:last-child)::after { display: none; }
+      .services { padding: 60px 24px; }
+      .services-grid { grid-template-columns: 1fr; }
+      .testimonials { padding: 60px 24px; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .cta-section { padding: 60px 24px; }
+      footer { grid-template-columns: 1fr 1fr; padding: 40px 24px; gap: 32px; }
+      .footer-bottom { padding: 16px 24px; flex-direction: column; gap: 8px; text-align: center; }
+      .convenios-section { padding: 60px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">
+    <div class="nav-logo-badge">021</div>
+    021 Dental
+  </div>
+  <ul class="nav-links">
+    <li><a href="#convenios">Convênios</a></li>
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#como-funciona">Como Funciona</a></li>
+  </ul>
+  <a href="https://wa.me/552122638960" class="nav-cta">Verificar Convênio</a>
+</nav>
+
+<section class="hero">
+  <div>
+    <div class="hero-tag">Bonsucesso · Rio de Janeiro</div>
+    <h1>Seu convênio<br><span>funciona aqui.</span><br>Sem burocracia.</h1>
+    <p>Atendemos Amil, Hapvida, Metlife, Primavida, Sulamérica e Unimed. Consulte, trate e sorria — sem gastar nada além do que já paga no plano.</p>
+    <div class="hero-actions">
+      <a href="https://wa.me/552122638960" class="btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.138.564 4.139 1.543 5.875L.057 23.636a.5.5 0 00.609.609l5.759-1.487A11.946 11.946 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.8 9.8 0 01-5.034-1.384l-.36-.215-3.728.962.984-3.634-.235-.374A9.797 9.797 0 012.182 12C2.182 6.58 6.58 2.182 12 2.182c5.42 0 9.818 4.398 9.818 9.818 0 5.42-4.398 9.818-9.818 9.818z"/></svg>
+        Verificar meu convênio
+      </a>
+      <a href="tel:552122638960" class="btn-outline">📞 (21) 2263-8960</a>
+    </div>
+    <div class="convenios-strip">
+      <span class="convenios-label">Convênios:</span>
+      <span class="convenio-tag">Amil</span>
+      <span class="convenio-tag">Hapvida</span>
+      <span class="convenio-tag">Metlife</span>
+      <span class="convenio-tag">Unimed</span>
+      <span class="convenio-tag">+ mais</span>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-card">
+      <h3>✅ Seu plano cobre tratamentos como:</h3>
+      <p>Verifique agora pelo WhatsApp o que seu convênio inclui.</p>
+      <ul class="check-list">
+        <li>Consultas e avaliações</li>
+        <li>Limpeza e profilaxia</li>
+        <li>Extração e endodontia</li>
+        <li>Ortodontia (conforme plano)</li>
+        <li>Próteses e implante (alguns planos)</li>
+      </ul>
+    </div>
+    <div class="hero-metrics">
+      <div class="metric">
+        <span class="metric-num">6+</span>
+        <span class="metric-label">Convênios Aceitos</span>
+      </div>
+      <div class="metric">
+        <span class="metric-num">10+</span>
+        <span class="metric-label">Anos Atendendo</span>
+      </div>
+      <div class="metric">
+        <span class="metric-num">24h</span>
+        <span class="metric-label">Resposta WPP</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONVÊNIOS -->
+<section class="convenios-section" id="convenios">
+  <h2>Convênios aceitos</h2>
+  <p>Se você tem um desses planos, já pode agendar sua consulta hoje</p>
+  <div class="convenios-grid">
+    <div class="convenio-card"><span class="icon">💙</span><span>Amil</span></div>
+    <div class="convenio-card"><span class="icon">🩺</span><span>Hapvida</span></div>
+    <div class="convenio-card"><span class="icon">🏦</span><span>Metlife</span></div>
+    <div class="convenio-card"><span class="icon">🌿</span><span>Primavida</span></div>
+    <div class="convenio-card"><span class="icon">🛡️</span><span>Sulamérica</span></div>
+    <div class="convenio-card"><span class="icon">⚕️</span><span>Unimed</span></div>
+  </div>
+  <p class="convenio-note">Não encontrou seu plano? Fale com a gente — atendemos muitos outros convênios.</p>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section class="how" id="como-funciona">
+  <div class="section-badge">Como funciona</div>
+  <h2 class="section-title">Agendar é <span>simples assim</span></h2>
+  <p class="section-sub">Em menos de 2 minutos você já tem sua consulta marcada. Sem ligar, sem ficar na fila.</p>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <h3>Mande uma mensagem</h3>
+      <p>Clique no botão do WhatsApp e fale com a nossa equipe. Disponível em horário comercial.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <h3>Informe seu convênio</h3>
+      <p>Diga qual plano você tem. Confirmamos a cobertura na hora — sem surpresas.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <h3>Escolha o horário</h3>
+      <p>Você escolhe o dia e horário que encaixa melhor na sua agenda.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <h3>Apareça e sorria</h3>
+      <p>Venha com seu carteirinha. O resto, a gente resolve por você.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVIÇOS -->
+<section class="services" id="servicos">
+  <div class="services-inner">
+    <div class="section-badge">Tratamentos</div>
+    <h2 class="section-title">O que realizamos <span>pelo seu plano</span></h2>
+    <p class="section-sub">Da prevenção ao tratamento completo, cobrimos o que seu sorriso precisa.</p>
+    <div class="services-grid">
+      <div class="service-card featured">
+        <span class="service-icon">🦷</span>
+        <h3>Consulta e Avaliação</h3>
+        <p>Diagnóstico completo do seu sorriso. Identificamos qualquer problema antes que ele se torne complicado — e caro.</p>
+        <a href="https://wa.me/552122638960" class="service-link">Agendar consulta</a>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">✨</span>
+        <h3>Limpeza e Profilaxia</h3>
+        <p>Remoção de tártaro, polimento e orientação de higiene. Saúde bucal começa pela prevenção.</p>
+        <a href="https://wa.me/552122638960" class="service-link">Saber mais</a>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">🔧</span>
+        <h3>Restauração e Obturação</h3>
+        <p>Tratamento de cáries com materiais modernos. Resultado estético e duradouro — coberto pelo plano.</p>
+        <a href="https://wa.me/552122638960" class="service-link">Saber mais</a>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">🌀</span>
+        <h3>Endodontia (Canal)</h3>
+        <p>Tratamento de canal sem dor. Técnica moderna que preserva o dente e acaba com a dor rápido.</p>
+        <a href="https://wa.me/552122638960" class="service-link">Saber mais</a>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">📐</span>
+        <h3>Ortodontia</h3>
+        <p>Aparelho fixo, móvel ou alinhador. Corrija o alinhamento dos dentes com acompanhamento especializado.</p>
+        <a href="https://wa.me/552122638960" class="service-link">Saber mais</a>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">💎</span>
+        <h3>Prótese e Implante</h3>
+        <p>Recupere dentes perdidos com qualidade e durabilidade. Verifique a cobertura do seu plano.</p>
+        <a href="https://wa.me/552122638960" class="service-link">Verificar cobertura</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section class="testimonials">
+  <div class="testimonials-inner">
+    <div class="section-badge">Pacientes</div>
+    <h2 class="section-title">Quem usa <span>aprova</span></h2>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">Tinha medo de que meu plano não cobrisse o canal. Mas o pessoal da 021 confirmou na hora pelo WhatsApp e agendou sem estresse. Voltei a sorrir sem dor!</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">M</div>
+          <div>
+            <div class="author-name">Márcia T.</div>
+            <div class="author-plan">Plano Hapvida</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">A recepcionista verificou meu plano Unimed na hora e já saí com a consulta marcada para o dia seguinte. Eficiência que não encontrei em outros dentistas da região.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">P</div>
+          <div>
+            <div class="author-name">Paulo R.</div>
+            <div class="author-plan">Plano Unimed</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">Minha família inteira é atendida aqui. Marido, eu e as duas filhas — todos com planos diferentes, e a 021 atende todos. Facilita demais a vida.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">K</div>
+          <div>
+            <div class="author-name">Karen S.</div>
+            <div class="author-plan">Amil + Metlife</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <h2>Seu plano está cobrindo seu sorriso?</h2>
+  <p>Descubra agora mesmo. Mande uma mensagem e verificamos em segundos.</p>
+  <div class="cta-row">
+    <a href="https://wa.me/552122638960" class="btn-wpp">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.138.564 4.139 1.543 5.875L.057 23.636a.5.5 0 00.609.609l5.759-1.487A11.946 11.946 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.8 9.8 0 01-5.034-1.384l-.36-.215-3.728.962.984-3.634-.235-.374A9.797 9.797 0 012.182 12C2.182 6.58 6.58 2.182 12 2.182c5.42 0 9.818 4.398 9.818 9.818 0 5.42-4.398 9.818-9.818 9.818z"/></svg>
+      Verificar pelo WhatsApp
+    </a>
+    <a href="tel:552122638960" class="btn-white">📞 Ligar agora</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-brand">
+    <div class="nav-logo" style="color:white;font-size:18px;margin-bottom:12px;">
+      <div style="background:white;color:var(--navy);width:32px;height:32px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;margin-right:8px;">021</div>
+      021 Dental Bonsucesso
+    </div>
+    <p>Atendemos os principais convênios odontológicos do Rio de Janeiro. Localizado em Bonsucesso — fácil acesso por metrô e ônibus.</p>
+  </div>
+  <div>
+    <h4>Convênios</h4>
+    <ul>
+      <li><a href="#">Amil</a></li>
+      <li><a href="#">Hapvida</a></li>
+      <li><a href="#">Metlife</a></li>
+      <li><a href="#">Primavida</a></li>
+      <li><a href="#">Sulamérica</a></li>
+      <li><a href="#">Unimed</a></li>
+    </ul>
+  </div>
+  <div>
+    <h4>Serviços</h4>
+    <ul>
+      <li><a href="#">Consulta</a></li>
+      <li><a href="#">Limpeza</a></li>
+      <li><a href="#">Restauração</a></li>
+      <li><a href="#">Ortodontia</a></li>
+      <li><a href="#">Implante</a></li>
+    </ul>
+  </div>
+  <div>
+    <h4>Contato</h4>
+    <ul>
+      <li><a href="tel:552122638960">(21) 2263-8960</a></li>
+      <li><a href="https://wa.me/552122638960">WhatsApp</a></li>
+      <li><a href="#">Rua Cardoso de Morais, 145</a></li>
+      <li><a href="#">Sala 601 · Bonsucesso · RJ</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <p>© 2025 021 Dental Bonsucesso. Todos os direitos reservados.</p>
+  <p>Site criado por <a href="#">EngeTech Reis</a></p>
+</div>
+
+<div class="chatbot-widget">
+  <div class="chat-window" id="chatWindow">
+    <div class="chat-header">
+      <div class="chat-header-dot"></div>
+      <div>
+        <div class="chat-header-title">021 Dental</div>
+        <div class="chat-header-sub">Resposta em minutos</div>
+      </div>
+    </div>
+    <div class="chat-messages">
+      <div class="chat-msg">Olá! 👋 Quer verificar se seu convênio é aceito aqui? É rapidinho!</div>
+    </div>
+    <div class="chat-options">
+      <button class="chat-opt" onclick="selectOpt(this)">💙 Tenho plano Amil</button>
+      <button class="chat-opt" onclick="selectOpt(this)">🩺 Tenho plano Hapvida / Unimed</button>
+      <button class="chat-opt" onclick="selectOpt(this)">📋 Quero verificar meu plano</button>
+      <button class="chat-opt" onclick="selectOpt(this)">📅 Agendar consulta</button>
+    </div>
+  </div>
+  <div class="chat-bubble" onclick="toggleChat()">💬</div>
+</div>
+
+<script>
+  function toggleChat() {
+    document.getElementById('chatWindow').classList.toggle('open');
+  }
+  function selectOpt(btn) {
+    window.open('https://wa.me/552122638960?text=' + encodeURIComponent('Olá! ' + btn.textContent.trim()), '_blank');
+  }
+</script>
+</body>
+</html>

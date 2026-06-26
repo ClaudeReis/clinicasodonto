@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clínica Condent | Implante · Lentes de Contato Dental · Harmonização Orofacial</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #080808;
+      --carbon: #111111;
+      --surface: #181818;
+      --border: #2a2a2a;
+      --gold: #C9A84C;
+      --gold-light: #E8D5A3;
+      --gold-dim: rgba(201,168,76,0.15);
+      --white: #F5F2EB;
+      --muted: #888880;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Lato', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 60px;
+      background: rgba(8,8,8,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--gold);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    .nav-logo span { color: var(--white); font-weight: 300; }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a { color: var(--muted); font-size: 13px; text-decoration: none; letter-spacing: 1.5px; text-transform: uppercase; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta {
+      background: transparent;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      padding: 10px 24px;
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      transition: all 0.25s;
+      text-decoration: none;
+    }
+    .nav-cta:hover { background: var(--gold); color: var(--black); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 140px 60px 80px;
+      gap: 60px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0; right: 0;
+      width: 55%;
+      height: 100%;
+      background: var(--carbon);
+      clip-path: polygon(8% 0, 100% 0, 100% 100%, 0 100%);
+    }
+    .hero-content { position: relative; z-index: 2; }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--gold-dim);
+      background: var(--gold-dim);
+      color: var(--gold);
+      font-size: 11px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      margin-bottom: 32px;
+    }
+    .hero-badge::before { content: '✦'; font-size: 8px; }
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(42px, 5.5vw, 72px);
+      font-weight: 300;
+      line-height: 1.1;
+      margin-bottom: 24px;
+      color: var(--white);
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--gold);
+    }
+    .hero-sub {
+      font-size: 16px;
+      color: var(--muted);
+      max-width: 420px;
+      margin-bottom: 48px;
+      line-height: 1.7;
+      font-weight: 300;
+    }
+    .hero-actions { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--gold);
+      color: var(--black);
+      padding: 16px 36px;
+      font-size: 13px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.25s;
+    }
+    .btn-primary:hover { background: var(--gold-light); }
+    .btn-ghost {
+      color: var(--muted);
+      font-size: 13px;
+      letter-spacing: 1px;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: color 0.2s;
+    }
+    .btn-ghost:hover { color: var(--white); }
+    .btn-ghost::after { content: '→'; }
+
+    .hero-image {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .hero-img-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      height: 420px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-img-box::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+    }
+    .img-placeholder {
+      font-family: var(--font-serif);
+      font-size: 72px;
+      color: var(--border);
+    }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--border);
+    }
+    .stat {
+      background: var(--carbon);
+      padding: 20px;
+      text-align: center;
+    }
+    .stat-num {
+      font-family: var(--font-serif);
+      font-size: 32px;
+      color: var(--gold);
+      font-weight: 600;
+      display: block;
+    }
+    .stat-label {
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    /* RIBBON */
+    .ribbon {
+      background: var(--gold);
+      color: var(--black);
+      padding: 14px 60px;
+      display: flex;
+      gap: 60px;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .ribbon-item {
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-shrink: 0;
+    }
+    .ribbon-item::after { content: '✦'; font-size: 8px; }
+
+    /* SERVICES */
+    .services {
+      padding: 100px 60px;
+      background: var(--carbon);
+    }
+    .section-label {
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .section-label::before {
+      content: '';
+      width: 40px;
+      height: 1px;
+      background: var(--gold);
+    }
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(32px, 4vw, 52px);
+      font-weight: 300;
+      line-height: 1.2;
+      margin-bottom: 60px;
+      max-width: 600px;
+    }
+    .section-title em { font-style: italic; color: var(--gold); }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--border);
+    }
+    .service-card {
+      background: var(--black);
+      padding: 48px 36px;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.3s;
+    }
+    .service-card:hover { background: var(--surface); }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .service-card:hover::before { opacity: 1; }
+    .service-num {
+      font-family: var(--font-serif);
+      font-size: 48px;
+      color: var(--border);
+      font-weight: 300;
+      line-height: 1;
+      margin-bottom: 24px;
+    }
+    .service-icon { font-size: 28px; margin-bottom: 20px; display: block; }
+    .service-name {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      color: var(--white);
+      margin-bottom: 12px;
+      font-weight: 400;
+    }
+    .service-desc {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+    .service-link {
+      font-size: 12px;
+      color: var(--gold);
+      text-decoration: none;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .service-link::after { content: '→'; transition: transform 0.2s; }
+    .service-link:hover::after { transform: translateX(4px); }
+
+    /* DEPOIMENTOS */
+    .testimonials {
+      padding: 100px 60px;
+      background: var(--black);
+    }
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 60px;
+    }
+    .testimonial-card {
+      border: 1px solid var(--border);
+      padding: 36px;
+      position: relative;
+      background: var(--carbon);
+    }
+    .testimonial-card::before {
+      content: '"';
+      font-family: var(--font-serif);
+      font-size: 80px;
+      color: var(--gold);
+      opacity: 0.3;
+      position: absolute;
+      top: 10px;
+      left: 30px;
+      line-height: 1;
+    }
+    .stars { color: var(--gold); font-size: 12px; letter-spacing: 2px; margin-bottom: 16px; }
+    .testimonial-text {
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.7;
+      font-style: italic;
+      margin-bottom: 24px;
+    }
+    .testimonial-author { display: flex; align-items: center; gap: 14px; }
+    .author-avatar {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: var(--gold-dim);
+      border: 1px solid var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-serif);
+      font-size: 18px;
+      color: var(--gold);
+    }
+    .author-name { font-size: 14px; font-weight: 700; color: var(--white); }
+    .author-proc { font-size: 12px; color: var(--gold); }
+
+    /* DIFERENCIAIS */
+    .why {
+      padding: 100px 60px;
+      background: var(--surface);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .why-visual {
+      background: var(--carbon);
+      border: 1px solid var(--border);
+      height: 480px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .why-visual::after {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 3px;
+      background: linear-gradient(180deg, var(--gold), transparent);
+    }
+    .why-visual-inner {
+      text-align: center;
+      font-family: var(--font-serif);
+      font-size: 64px;
+      color: var(--border);
+    }
+    .why-list { display: flex; flex-direction: column; gap: 32px; }
+    .why-item { display: flex; gap: 20px; align-items: flex-start; }
+    .why-icon {
+      width: 48px; height: 48px; min-width: 48px;
+      border: 1px solid var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+      color: var(--gold);
+      background: var(--gold-dim);
+    }
+    .why-item h3 { font-size: 17px; font-weight: 700; margin-bottom: 4px; }
+    .why-item p { font-size: 14px; color: var(--muted); line-height: 1.6; }
+
+    /* CTA FINAL */
+    .cta-section {
+      padding: 100px 60px;
+      text-align: center;
+      background: var(--black);
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-section::before {
+      content: 'CONDENT';
+      position: absolute;
+      font-family: var(--font-serif);
+      font-size: 200px;
+      color: var(--carbon);
+      font-weight: 700;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    .cta-section .section-label { justify-content: center; }
+    .cta-section .section-label::before { display: none; }
+    .cta-section h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(36px, 5vw, 64px);
+      font-weight: 300;
+      line-height: 1.1;
+      max-width: 700px;
+      margin: 0 auto 24px;
+      position: relative;
+    }
+    .cta-section h2 em { font-style: italic; color: var(--gold); }
+    .cta-section p { color: var(--muted); font-size: 16px; margin-bottom: 48px; position: relative; }
+    .cta-actions { display: flex; gap: 16px; justify-content: center; align-items: center; position: relative; }
+    .btn-wpp {
+      background: #25D366;
+      color: white;
+      padding: 16px 36px;
+      font-size: 13px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.25s;
+    }
+    .btn-wpp:hover { background: #1ebe5c; }
+
+    /* CHATBOT */
+    .chatbot-widget {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      z-index: 999;
+    }
+    .chat-bubble {
+      width: 60px; height: 60px;
+      background: var(--gold);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 8px 32px rgba(201,168,76,0.4);
+      font-size: 24px;
+      transition: transform 0.2s;
+    }
+    .chat-bubble:hover { transform: scale(1.1); }
+    .chat-window {
+      position: absolute;
+      bottom: 72px;
+      right: 0;
+      width: 320px;
+      background: var(--carbon);
+      border: 1px solid var(--border);
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .chat-window.open { display: flex; }
+    .chat-header {
+      background: var(--gold);
+      color: var(--black);
+      padding: 16px 20px;
+      font-weight: 700;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .chat-header-dot {
+      width: 8px; height: 8px;
+      background: var(--black);
+      border-radius: 50%;
+      opacity: 0.5;
+    }
+    .chat-messages {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-height: 180px;
+    }
+    .chat-msg {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      font-size: 13px;
+      color: var(--white);
+      border-radius: 2px 12px 12px 12px;
+      max-width: 85%;
+      line-height: 1.5;
+    }
+    .chat-options {
+      padding: 0 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .chat-opt {
+      border: 1px solid var(--gold);
+      background: transparent;
+      color: var(--gold);
+      padding: 10px 14px;
+      font-size: 12px;
+      letter-spacing: 0.5px;
+      text-align: left;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      transition: all 0.2s;
+    }
+    .chat-opt:hover { background: var(--gold-dim); }
+
+    /* FOOTER */
+    footer {
+      background: var(--carbon);
+      border-top: 1px solid var(--border);
+      padding: 60px;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 60px;
+    }
+    .footer-brand .nav-logo { font-size: 20px; margin-bottom: 16px; display: block; }
+    .footer-brand p { font-size: 14px; color: var(--muted); line-height: 1.7; max-width: 280px; }
+    footer h4 {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+    }
+    footer ul { list-style: none; }
+    footer ul li { margin-bottom: 10px; }
+    footer ul li a { font-size: 14px; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+    footer ul li a:hover { color: var(--white); }
+    .footer-bottom {
+      background: var(--black);
+      padding: 20px 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--border);
+    }
+    .footer-bottom p { font-size: 12px; color: var(--muted); }
+    .footer-bottom a { color: var(--gold); text-decoration: none; }
+
+    @media (max-width: 900px) {
+      nav { padding: 16px 24px; }
+      .nav-links { display: none; }
+      .hero { grid-template-columns: 1fr; padding: 100px 24px 60px; }
+      .hero::before { display: none; }
+      .services { padding: 60px 24px; }
+      .services-grid { grid-template-columns: 1fr; }
+      .testimonials { padding: 60px 24px; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .why { grid-template-columns: 1fr; padding: 60px 24px; }
+      .why-visual { height: 240px; }
+      .cta-section { padding: 60px 24px; }
+      .cta-actions { flex-direction: column; }
+      footer { grid-template-columns: 1fr; padding: 40px 24px; gap: 32px; }
+      .footer-bottom { padding: 16px 24px; flex-direction: column; gap: 8px; text-align: center; }
+      .ribbon { padding: 14px 24px; gap: 32px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">CONDENT <span>Odontologia</span></div>
+  <ul class="nav-links">
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#depoimentos">Resultados</a></li>
+    <li><a href="#diferenciais">Sobre</a></li>
+  </ul>
+  <a href="https://wa.me/5521227088870" class="nav-cta">Agendar Avaliação</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">Higienópolis · Rio de Janeiro</div>
+    <h1>
+      O sorriso<br>
+      que você merece<br>
+      <em>está mais perto</em><br>
+      do que você pensa
+    </h1>
+    <p class="hero-sub">Implante dentário, lentes de contato dental e harmonização orofacial. Resultados que transformam não só o sorriso — mas a forma como você se vê.</p>
+    <div class="hero-actions">
+      <a href="https://wa.me/5521222708870" class="btn-primary">Agendar Avaliação Grátis</a>
+      <a href="#servicos" class="btn-ghost">Ver Tratamentos</a>
+    </div>
+  </div>
+  <div class="hero-image">
+    <div class="hero-img-box">
+      <div class="img-placeholder">😁</div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-num">+15</span>
+        <span class="stat-label">Anos de Experiência</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">3mil+</span>
+        <span class="stat-label">Sorrisos Transformados</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">98%</span>
+        <span class="stat-label">de Satisfação</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RIBBON -->
+<div class="ribbon">
+  <div class="ribbon-item">Implante Dentário</div>
+  <div class="ribbon-item">Lentes de Contato Dental</div>
+  <div class="ribbon-item">Harmonização Orofacial</div>
+  <div class="ribbon-item">Avaliação Gratuita</div>
+  <div class="ribbon-item">Implante Dentário</div>
+  <div class="ribbon-item">Lentes de Contato Dental</div>
+  <div class="ribbon-item">Harmonização Orofacial</div>
+</div>
+
+<!-- SERVIÇOS -->
+<section class="services" id="servicos">
+  <div class="section-label">Especialidades</div>
+  <h2 class="section-title">Três tratamentos que <em>mudam tudo</em></h2>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-num">01</div>
+      <span class="service-icon">🦷</span>
+      <h3 class="service-name">Implante Dentário</h3>
+      <p class="service-desc">O substituto mais próximo do dente natural. Tecnologia de ponta para devolver função, estética e segurança. Resultado para a vida toda.</p>
+      <a href="https://wa.me/552122708870" class="service-link">Quero saber mais</a>
+    </div>
+    <div class="service-card">
+      <div class="service-num">02</div>
+      <span class="service-icon">✨</span>
+      <h3 class="service-name">Lentes de Contato Dental</h3>
+      <p class="service-desc">Finas como uma casca de ovo. Colocamos sobre o seu dente e o resultado é um sorriso impecável — sem dor, sem desgaste excessivo.</p>
+      <a href="https://wa.me/552122708870" class="service-link">Ver antes e depois</a>
+    </div>
+    <div class="service-card">
+      <div class="service-num">03</div>
+      <span class="service-icon">💫</span>
+      <h3 class="service-name">Harmonização Orofacial</h3>
+      <p class="service-desc">Equilíbrio entre sorriso e rosto. Botox, preenchimento e bioestimuladores aplicados com precisão para um resultado natural e harmonioso.</p>
+      <a href="https://wa.me/552122708870" class="service-link">Agendar consulta</a>
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section class="testimonials" id="depoimentos">
+  <div class="section-label">Depoimentos</div>
+  <h2 class="section-title">O que dizem quem já <em>transformou o sorriso</em></h2>
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">Fiz as lentes de contato com o Dr. Gerson e simplesmente não me reconhecia mais nas fotos — de um jeito positivo. O resultado superou tudo que eu imaginava.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">A</div>
+        <div>
+          <div class="author-name">Andressa M.</div>
+          <div class="author-proc">Lentes de Contato Dental</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">Perdi um dente num acidente e fiquei anos sem conseguir sorrir com vontade. O implante da Condent mudou minha vida. Pareço que sempre tive esse dente.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">R</div>
+        <div>
+          <div class="author-name">Roberto F.</div>
+          <div class="author-proc">Implante Dentário</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">A harmonização foi feita com muita delicadeza. Ninguém sabe que eu fiz, apenas notam que estou "mais bonita, mais descansada". Exatamente o que eu queria.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">C</div>
+        <div>
+          <div class="author-name">Cláudia P.</div>
+          <div class="author-proc">Harmonização Orofacial</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIFERENCIAIS -->
+<section class="why" id="diferenciais">
+  <div class="why-visual">
+    <div class="why-visual-inner">✦</div>
+  </div>
+  <div>
+    <div class="section-label">Por que a Condent</div>
+    <h2 class="section-title">Detalhes que fazem <em>toda a diferença</em></h2>
+    <div class="why-list">
+      <div class="why-item">
+        <div class="why-icon">🏆</div>
+        <div>
+          <h3>Dr. Gerson — Especialista Certificado</h3>
+          <p>Mais de 15 anos de especialização em reabilitação oral e estética facial. Cada tratamento com atenção cirúrgica ao detalhe.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-icon">📱</div>
+        <div>
+          <h3>Agendamento pelo WhatsApp</h3>
+          <p>Sem espera na linha telefônica. Tire dúvidas, marque sua avaliação e acompanhe seu tratamento pelo WhatsApp — no seu tempo.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-icon">🔬</div>
+        <div>
+          <h3>Equipamentos de Última Geração</h3>
+          <p>Diagnóstico 3D, scanner intraoral e materiais importados de alta performance para resultados precisos e duradouros.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-icon">💳</div>
+        <div>
+          <h3>Parcelamento Facilitado</h3>
+          <p>Investimento em você não pode esperar. Parcele em até 18x sem juros e comece seu tratamento hoje mesmo.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-section">
+  <div class="section-label">Avaliação Gratuita</div>
+  <h2>Pronto para ter o sorriso que<br><em>sempre imaginou?</em></h2>
+  <p>Agende agora sua avaliação gratuita. Sem compromisso, sem pressão — só o próximo passo para o seu melhor sorriso.</p>
+  <div class="cta-actions">
+    <a href="https://wa.me/552122708870" class="btn-wpp">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.138.564 4.139 1.543 5.875L.057 23.636a.5.5 0 00.609.609l5.759-1.487A11.946 11.946 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.8 9.8 0 01-5.034-1.384l-.36-.215-3.728.962.984-3.634-.235-.374A9.797 9.797 0 012.182 12C2.182 6.58 6.58 2.182 12 2.182c5.42 0 9.818 4.398 9.818 9.818 0 5.42-4.398 9.818-9.818 9.818z"/></svg>
+      Agendar pelo WhatsApp
+    </a>
+    <a href="tel:552122708870" class="btn-primary" style="background:transparent;border:1px solid var(--gold);color:var(--gold);">(21) 2270-8870</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <span class="nav-logo">CONDENT <span>Odontologia</span></span>
+    <p>Implante dentário, lentes de contato dental e harmonização orofacial em Higienópolis, Rio de Janeiro. Resultados que transformam vidas.</p>
+  </div>
+  <div>
+    <h4>Especialidades</h4>
+    <ul>
+      <li><a href="#">Implante Dentário</a></li>
+      <li><a href="#">Lentes de Contato Dental</a></li>
+      <li><a href="#">Harmonização Orofacial</a></li>
+      <li><a href="#">Clareamento</a></li>
+    </ul>
+  </div>
+  <div>
+    <h4>Contato</h4>
+    <ul>
+      <li><a href="tel:552122708870">(21) 2270-8870</a></li>
+      <li><a href="https://wa.me/552122708870">WhatsApp</a></li>
+      <li><a href="#">Rua Darke de Mattos, 15 - Loja C</a></li>
+      <li><a href="#">Higienópolis · Rio de Janeiro</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <p>© 2025 Clínica Condent — Dr. Gerson. Todos os direitos reservados.</p>
+  <p>Site criado por <a href="#">EngeTech Reis</a></p>
+</div>
+
+<!-- CHATBOT -->
+<div class="chatbot-widget">
+  <div class="chat-window" id="chatWindow">
+    <div class="chat-header">
+      <div class="chat-header-dot"></div>
+      Atendimento Condent — Online agora
+    </div>
+    <div class="chat-messages">
+      <div class="chat-msg">Olá! 👋 Seja bem-vindo à Clínica Condent. Como posso ajudar você hoje?</div>
+    </div>
+    <div class="chat-options">
+      <button class="chat-opt" onclick="selectOpt(this)">🦷 Quero fazer implante dentário</button>
+      <button class="chat-opt" onclick="selectOpt(this)">✨ Tenho interesse nas lentes de contato</button>
+      <button class="chat-opt" onclick="selectOpt(this)">💫 Quero saber sobre harmonização</button>
+      <button class="chat-opt" onclick="selectOpt(this)">📅 Agendar avaliação gratuita</button>
+    </div>
+  </div>
+  <div class="chat-bubble" onclick="toggleChat()">💬</div>
+</div>
+
+<script>
+  function toggleChat() {
+    const w = document.getElementById('chatWindow');
+    w.classList.toggle('open');
+  }
+  function selectOpt(btn) {
+    window.open('https://wa.me/552122708870?text=' + encodeURIComponent('Olá! Tenho interesse: ' + btn.textContent.trim()), '_blank');
+  }
+</script>
+
+</body>
+</html>

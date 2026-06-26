@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dr. Marcelo Caetano | Ortodontia & Implante Dentário — Ramos, RJ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Nunito:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --emerald: #0B5E3E;
+      --emerald-mid: #0F7A52;
+      --green: #00C47A;
+      --green-light: #E6FFF5;
+      --white: #FFFFFF;
+      --off-white: #F9FAFB;
+      --text: #0D1F17;
+      --muted: #4A6657;
+      --border: #C8E6D8;
+      --font-h: 'Poppins', sans-serif;
+      --font-b: 'Nunito', sans-serif;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--white); color: var(--text); font-family: var(--font-b); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: var(--emerald);
+      padding: 0 60px; height: 72px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo { font-family: var(--font-h); font-size: 17px; font-weight: 700; color: white; }
+    .nav-logo span { color: var(--green); }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a { color: rgba(255,255,255,0.7); font-size: 14px; text-decoration: none; font-family: var(--font-b); font-weight: 600; transition: color 0.2s; }
+    .nav-links a:hover { color: white; }
+    .nav-cta { background: var(--green); color: var(--emerald); padding: 10px 22px; border-radius: 24px; font-size: 14px; font-weight: 700; text-decoration: none; font-family: var(--font-h); transition: all 0.2s; }
+    .nav-cta:hover { background: white; }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(160deg, var(--emerald) 0%, var(--emerald-mid) 60%, #0A4A31 100%);
+      display: flex; align-items: center;
+      padding: 120px 60px 80px;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; top: -100px; right: -100px;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(0,196,122,0.15) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .hero::after {
+      content: '';
+      position: absolute; bottom: -150px; left: 20%;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(0,196,122,0.08) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .hero-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; max-width: 1200px; margin: 0 auto; position: relative; z-index: 2; width: 100%; }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(0,196,122,0.2); border: 1px solid rgba(0,196,122,0.4);
+      color: var(--green); font-size: 12px; font-weight: 700; letter-spacing: 0.5px;
+      padding: 6px 16px; border-radius: 20px; margin-bottom: 28px;
+      font-family: var(--font-h);
+    }
+    .hero h1 { font-family: var(--font-h); font-size: clamp(36px, 4.5vw, 60px); font-weight: 800; line-height: 1.1; color: white; letter-spacing: -1px; margin-bottom: 24px; }
+    .hero h1 span { color: var(--green); }
+    .hero p { font-size: 17px; color: rgba(255,255,255,0.75); max-width: 460px; margin-bottom: 40px; line-height: 1.7; }
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 48px; }
+    .btn-green { background: var(--green); color: var(--emerald); padding: 15px 30px; border-radius: 10px; font-size: 15px; font-weight: 700; font-family: var(--font-h); text-decoration: none; display: inline-flex; align-items: center; gap: 8px; transition: all 0.2s; }
+    .btn-green:hover { background: white; }
+    .btn-ghost { background: rgba(255,255,255,0.1); border: 1.5px solid rgba(255,255,255,0.3); color: white; padding: 15px 30px; border-radius: 10px; font-size: 15px; font-weight: 600; font-family: var(--font-h); text-decoration: none; transition: all 0.2s; }
+    .btn-ghost:hover { background: rgba(255,255,255,0.2); }
+    .trust-row { display: flex; align-items: center; gap: 20px; }
+    .trust-item { display: flex; align-items: center; gap: 8px; font-size: 13px; color: rgba(255,255,255,0.6); font-family: var(--font-b); }
+    .trust-item::before { content: '✓'; color: var(--green); font-weight: 700; font-size: 14px; }
+    .sep { color: rgba(255,255,255,0.2); }
+
+    /* HERO RIGHT */
+    .hero-right { display: flex; flex-direction: column; gap: 20px; }
+    .hero-card-main {
+      background: white;
+      border-radius: 20px;
+      padding: 36px;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.25);
+    }
+    .hero-card-main h3 { font-family: var(--font-h); font-size: 20px; font-weight: 700; color: var(--emerald); margin-bottom: 6px; }
+    .hero-card-main p { font-size: 14px; color: var(--muted); margin-bottom: 24px; }
+    .before-after {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 24px;
+    }
+    .ba-box {
+      background: var(--off-white); border: 1px solid var(--border); border-radius: 12px;
+      height: 100px; display: flex; align-items: center; justify-content: center;
+      flex-direction: column; gap: 4px;
+    }
+    .ba-box span { font-size: 32px; }
+    .ba-label { font-size: 11px; font-weight: 700; color: var(--muted); font-family: var(--font-h); text-transform: uppercase; letter-spacing: 0.5px; }
+    .ba-arrow { display: flex; align-items: center; justify-content: center; font-size: 24px; color: var(--green); font-weight: 700; }
+    .card-cta {
+      background: var(--emerald); color: white; border: none; border-radius: 10px;
+      padding: 14px 20px; font-size: 14px; font-weight: 700; font-family: var(--font-h);
+      cursor: pointer; width: 100%; text-align: center; text-decoration: none; display: block; transition: background 0.2s;
+    }
+    .card-cta:hover { background: var(--emerald-mid); }
+    .hero-mini-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .mini-card {
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 14px; padding: 20px; text-align: center;
+    }
+    .mini-num { font-family: var(--font-h); font-size: 28px; font-weight: 800; color: var(--green); display: block; }
+    .mini-label { font-size: 12px; color: rgba(255,255,255,0.6); }
+
+    /* ESPECIALIDADES */
+    .specs {
+      padding: 100px 60px;
+      background: var(--off-white);
+    }
+    .specs-inner { max-width: 1200px; margin: 0 auto; }
+    .section-label { font-family: var(--font-h); font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--emerald-mid); margin-bottom: 12px; }
+    .section-title { font-family: var(--font-h); font-size: clamp(28px, 3.5vw, 46px); font-weight: 800; letter-spacing: -1px; color: var(--text); margin-bottom: 12px; line-height: 1.15; }
+    .section-title span { color: var(--emerald-mid); }
+    .section-sub { font-size: 16px; color: var(--muted); max-width: 500px; margin-bottom: 60px; }
+
+    .specs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+    .spec-card {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: 20px; padding: 40px;
+      transition: all 0.25s; position: relative; overflow: hidden;
+    }
+    .spec-card:hover { box-shadow: 0 16px 48px rgba(11,94,62,0.1); transform: translateY(-4px); }
+    .spec-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--emerald), var(--green)); }
+    .spec-icon { font-size: 44px; margin-bottom: 20px; display: block; }
+    .spec-card h3 { font-family: var(--font-h); font-size: 22px; font-weight: 700; color: var(--text); margin-bottom: 10px; }
+    .spec-card p { font-size: 15px; color: var(--muted); line-height: 1.7; margin-bottom: 24px; }
+    .spec-list { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-bottom: 28px; }
+    .spec-list li { font-size: 14px; color: var(--text); display: flex; align-items: center; gap: 10px; font-weight: 500; }
+    .spec-list li::before { content: '→'; color: var(--green); font-weight: 700; }
+    .spec-link { color: var(--emerald-mid); font-size: 14px; font-weight: 700; font-family: var(--font-h); text-decoration: none; display: flex; align-items: center; gap: 6px; }
+    .spec-link::after { content: '→'; transition: transform 0.2s; }
+    .spec-link:hover::after { transform: translateX(4px); }
+
+    /* PROCESSO */
+    .process { padding: 100px 60px; background: var(--emerald); }
+    .process-inner { max-width: 1200px; margin: 0 auto; }
+    .process .section-label { color: var(--green); }
+    .process .section-title { color: white; }
+    .process .section-sub { color: rgba(255,255,255,0.6); }
+    .process-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+    .proc-step { padding: 32px 24px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12); border-radius: 16px; position: relative; }
+    .proc-num { font-family: var(--font-h); font-size: 48px; font-weight: 800; color: rgba(0,196,122,0.2); line-height: 1; margin-bottom: 20px; }
+    .proc-step h3 { font-family: var(--font-h); font-size: 17px; font-weight: 700; color: white; margin-bottom: 8px; }
+    .proc-step p { font-size: 14px; color: rgba(255,255,255,0.6); line-height: 1.6; }
+    .proc-arrow { position: absolute; top: 36px; right: -14px; color: var(--green); font-size: 20px; z-index: 2; }
+
+    /* DEPOIMENTOS */
+    .tests { padding: 100px 60px; background: var(--white); }
+    .tests-inner { max-width: 1200px; margin: 0 auto; }
+    .tests-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 60px; }
+    .test-card { background: var(--green-light); border: 1px solid var(--border); border-radius: 16px; padding: 32px; }
+    .stars { font-size: 14px; letter-spacing: 2px; margin-bottom: 16px; }
+    .test-text { font-size: 15px; color: var(--text); line-height: 1.7; margin-bottom: 24px; font-style: italic; }
+    .test-author { display: flex; align-items: center; gap: 12px; }
+    .test-avatar { width: 44px; height: 44px; border-radius: 50%; background: var(--emerald); color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 16px; font-family: var(--font-h); }
+    .test-name { font-weight: 700; font-size: 14px; color: var(--text); font-family: var(--font-h); }
+    .test-proc { font-size: 12px; color: var(--emerald-mid); font-weight: 600; }
+
+    /* DR SECTION */
+    .dr-section { padding: 100px 60px; background: var(--off-white); }
+    .dr-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .dr-photo { background: var(--border); border-radius: 20px; height: 440px; display: flex; align-items: center; justify-content: center; font-size: 80px; }
+    .dr-content .section-label { margin-bottom: 12px; }
+    .dr-content h2 { font-family: var(--font-h); font-size: clamp(28px, 3vw, 40px); font-weight: 800; letter-spacing: -0.5px; color: var(--text); margin-bottom: 20px; line-height: 1.2; }
+    .dr-content p { font-size: 15px; color: var(--muted); line-height: 1.7; margin-bottom: 16px; }
+    .credentials { display: flex; flex-direction: column; gap: 12px; margin: 32px 0; }
+    .credential { display: flex; gap: 14px; align-items: flex-start; }
+    .cred-icon { width: 40px; height: 40px; min-width: 40px; background: var(--green-light); border: 1px solid var(--border); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+    .cred-text h4 { font-family: var(--font-h); font-size: 14px; font-weight: 700; color: var(--text); }
+    .cred-text p { font-size: 13px; color: var(--muted); }
+    .btn-emerald { background: var(--emerald); color: white; padding: 15px 30px; border-radius: 10px; font-size: 15px; font-weight: 700; font-family: var(--font-h); text-decoration: none; display: inline-flex; align-items: center; gap: 8px; transition: background 0.2s; }
+    .btn-emerald:hover { background: var(--emerald-mid); }
+
+    /* CTA */
+    .cta-wrap { padding: 80px 60px; background: linear-gradient(135deg, var(--green) 0%, #00A065 100%); text-align: center; }
+    .cta-wrap h2 { font-family: var(--font-h); font-size: clamp(28px, 4vw, 52px); font-weight: 800; color: var(--emerald); letter-spacing: -1px; margin-bottom: 16px; }
+    .cta-wrap p { font-size: 17px; color: rgba(0,0,0,0.5); margin-bottom: 40px; }
+    .cta-row { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .btn-dark { background: var(--emerald); color: white; padding: 16px 32px; border-radius: 10px; font-size: 15px; font-weight: 700; font-family: var(--font-h); text-decoration: none; display: inline-flex; align-items: center; gap: 8px; transition: background 0.2s; }
+    .btn-dark:hover { background: var(--text); }
+    .btn-clear { background: white; color: var(--emerald); padding: 16px 32px; border-radius: 10px; font-size: 15px; font-weight: 700; font-family: var(--font-h); text-decoration: none; transition: all 0.2s; }
+    .btn-clear:hover { background: var(--green-light); }
+
+    /* CHAT */
+    .chatbot-widget { position: fixed; bottom: 28px; right: 28px; z-index: 999; }
+    .chat-bubble { width: 60px; height: 60px; background: var(--green); border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 8px 32px rgba(0,196,122,0.4); font-size: 24px; transition: transform 0.2s; }
+    .chat-bubble:hover { transform: scale(1.1); }
+    .chat-window { position: absolute; bottom: 72px; right: 0; width: 320px; background: white; border: 1px solid var(--border); border-radius: 20px; overflow: hidden; box-shadow: 0 20px 60px rgba(11,94,62,0.2); display: none; flex-direction: column; }
+    .chat-window.open { display: flex; }
+    .chat-header { background: var(--emerald); color: white; padding: 16px 20px; display: flex; align-items: center; gap: 10px; }
+    .chat-dot { width: 8px; height: 8px; background: var(--green); border-radius: 50%; }
+    .chat-header-info h4 { font-family: var(--font-h); font-size: 14px; font-weight: 700; }
+    .chat-header-info p { font-size: 11px; opacity: 0.65; }
+    .chat-messages { padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+    .chat-msg { background: var(--green-light); border-radius: 4px 14px 14px 14px; padding: 12px 16px; font-size: 13px; color: var(--text); line-height: 1.5; max-width: 90%; }
+    .chat-options { padding: 0 16px 16px; display: flex; flex-direction: column; gap: 8px; }
+    .chat-opt { background: white; border: 1.5px solid var(--border); color: var(--emerald); border-radius: 10px; padding: 10px 14px; font-size: 13px; font-weight: 600; text-align: left; cursor: pointer; font-family: var(--font-b); transition: all 0.2s; }
+    .chat-opt:hover { background: var(--green-light); border-color: var(--green); }
+
+    footer { background: var(--text); padding: 60px; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 60px; }
+    .footer-logo { font-family: var(--font-h); font-size: 18px; font-weight: 700; color: white; margin-bottom: 12px; }
+    .footer-logo span { color: var(--green); }
+    footer p { font-size: 14px; color: rgba(255,255,255,0.45); line-height: 1.7; }
+    footer h4 { font-family: var(--font-h); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: rgba(255,255,255,0.35); margin-bottom: 16px; }
+    footer ul { list-style: none; }
+    footer ul li { margin-bottom: 10px; }
+    footer ul li a { font-size: 14px; color: rgba(255,255,255,0.6); text-decoration: none; transition: color 0.2s; }
+    footer ul li a:hover { color: var(--green); }
+    .footer-bottom { background: rgba(0,0,0,0.3); padding: 20px 60px; display: flex; justify-content: space-between; align-items: center; }
+    .footer-bottom p { font-size: 12px; color: rgba(255,255,255,0.35); }
+    .footer-bottom a { color: var(--green); text-decoration: none; }
+
+    @media (max-width: 900px) {
+      nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      .hero { padding: 100px 24px 60px; }
+      .hero-inner { grid-template-columns: 1fr; gap: 40px; }
+      .specs { padding: 60px 24px; }
+      .specs-grid { grid-template-columns: 1fr; }
+      .process { padding: 60px 24px; }
+      .process-steps { grid-template-columns: 1fr 1fr; }
+      .proc-arrow { display: none; }
+      .tests { padding: 60px 24px; }
+      .tests-grid { grid-template-columns: 1fr; }
+      .dr-section { padding: 60px 24px; }
+      .dr-inner { grid-template-columns: 1fr; gap: 40px; }
+      .dr-photo { height: 240px; }
+      .cta-wrap { padding: 60px 24px; }
+      footer { grid-template-columns: 1fr; padding: 40px 24px; gap: 32px; }
+      .footer-bottom { padding: 16px 24px; flex-direction: column; gap: 8px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Dr. Marcelo <span>Caetano</span></div>
+  <ul class="nav-links">
+    <li><a href="#especialidades">Especialidades</a></li>
+    <li><a href="#processo">Como Funciona</a></li>
+    <li><a href="#sobre">Sobre o Dr.</a></li>
+  </ul>
+  <a href="https://wa.me/5521989511977" class="nav-cta">Agendar Consulta</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-tag">🏅 Especialista em Ortodontia e Implante · Ramos, RJ</div>
+      <h1>Dentes alinhados.<br>Implante <span>sem dor.</span><br>Resultado real.</h1>
+      <p>Especialista em ortodontia e implante dentário atendendo em Ramos há mais de uma década. Tecnologia moderna, resultado que você vê no espelho.</p>
+      <div class="hero-btns">
+        <a href="https://wa.me/5521989511977" class="btn-green">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.138.564 4.139 1.543 5.875L.057 23.636a.5.5 0 00.609.609l5.759-1.487A11.946 11.946 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.8 9.8 0 01-5.034-1.384l-.36-.215-3.728.962.984-3.634-.235-.374A9.797 9.797 0 012.182 12C2.182 6.58 6.58 2.182 12 2.182c5.42 0 9.818 4.398 9.818 9.818 0 5.42-4.398 9.818-9.818 9.818z"/></svg>
+          Agendar pelo WhatsApp
+        </a>
+        <a href="tel:5521989511977" class="btn-ghost">📞 (21) 98951-1977</a>
+      </div>
+      <div class="trust-row">
+        <span class="trust-item">Avaliação gratuita</span>
+        <span class="sep">·</span>
+        <span class="trust-item">Sem fila de espera</span>
+        <span class="sep">·</span>
+        <span class="trust-item">Parcelado</span>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-card-main">
+        <h3>Ver resultado antes de decidir</h3>
+        <p>Simulação digital do seu novo sorriso ainda na primeira consulta.</p>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div class="before-after" style="flex:1;">
+            <div class="ba-box"><span>😬</span><span class="ba-label">Antes</span></div>
+            <div class="ba-box" style="background:var(--green-light);border-color:var(--border);"><span>😁</span><span class="ba-label">Depois</span></div>
+          </div>
+        </div>
+        <a href="https://wa.me/5521989511977?text=Ol%C3%A1%21+Quero+agendar+uma+avalia%C3%A7%C3%A3o+gratuita" class="card-cta" style="margin-top:20px;">Agendar Avaliação Gratuita →</a>
+      </div>
+      <div class="hero-mini-cards">
+        <div class="mini-card"><span class="mini-num">+1200</span><span class="mini-label">Pacientes Atendidos</span></div>
+        <div class="mini-card"><span class="mini-num">10+</span><span class="mini-label">Anos de Prática</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="specs" id="especialidades">
+  <div class="specs-inner">
+    <div class="section-label">Especialidades</div>
+    <h2 class="section-title">Dois tratamentos,<br><span>um especialista</span></h2>
+    <p class="section-sub">Foco total em ortodontia e implante dentário. Quanto mais especializado, melhor o resultado.</p>
+    <div class="specs-grid">
+      <div class="spec-card">
+        <span class="spec-icon">📐</span>
+        <h3>Ortodontia</h3>
+        <p>Alinhamento dos dentes com planejamento individualizado. Aparelho fixo, removível ou alinhador transparente — você escolhe o que encaixa na sua vida.</p>
+        <ul class="spec-list">
+          <li>Aparelho metálico e estético</li>
+          <li>Alinhador transparente (invisível)</li>
+          <li>Contenção e acompanhamento</li>
+          <li>Planejamento digital do sorriso</li>
+        </ul>
+        <a href="https://wa.me/5521989511977" class="spec-link">Quero alinhar meus dentes</a>
+      </div>
+      <div class="spec-card">
+        <span class="spec-icon">🦷</span>
+        <h3>Implante Dentário</h3>
+        <p>A melhor solução para dentes perdidos. O implante parece e funciona como dente natural — e dura décadas com os cuidados certos.</p>
+        <ul class="spec-list">
+          <li>Implante unitário e múltiplo</li>
+          <li>Prótese sobre implante</li>
+          <li>Enxerto ósseo quando necessário</li>
+          <li>Protocolo All-on-4 / All-on-6</li>
+        </ul>
+        <a href="https://wa.me/5521989511977" class="spec-link">Quero fazer implante</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="process" id="processo">
+  <div class="process-inner">
+    <div class="section-label">Passo a passo</div>
+    <h2 class="section-title">Como é o seu tratamento aqui</h2>
+    <p class="section-sub">Sem enrolação. Do primeiro contato ao resultado final, você sabe exatamente o que esperar.</p>
+    <div class="process-steps">
+      <div class="proc-step">
+        <div class="proc-num">01</div>
+        <h3>Avaliação Gratuita</h3>
+        <p>Exame completo, raio-x digital e diagnóstico claro. Você sai sabendo exatamente o que precisa fazer.</p>
+        <div class="proc-arrow">→</div>
+      </div>
+      <div class="proc-step">
+        <div class="proc-num">02</div>
+        <h3>Plano de Tratamento</h3>
+        <p>Apresentamos opções, tempo estimado e investimento. Sem pressão — você decide no seu tempo.</p>
+        <div class="proc-arrow">→</div>
+      </div>
+      <div class="proc-step">
+        <div class="proc-num">03</div>
+        <h3>Início do Tratamento</h3>
+        <p>Procedimento com anestesia eficiente. Para quem tem medo de dentista: a gente entende e cuida de você.</p>
+        <div class="proc-arrow">→</div>
+      </div>
+      <div class="proc-step">
+        <div class="proc-num">04</div>
+        <h3>Acompanhamento</h3>
+        <p>Retornos programados e canal aberto pelo WhatsApp. Seu sorriso vai evoluindo — e a gente acompanha cada passo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tests">
+  <div class="tests-inner">
+    <div class="section-label">Pacientes</div>
+    <h2 class="section-title">Resultados que <span>falam por si</span></h2>
+    <div class="tests-grid">
+      <div class="test-card">
+        <div class="stars" style="color:#00C47A;">★★★★★</div>
+        <p class="test-text">Coloquei o aparelho com o Dr. Marcelo e em 18 meses o resultado era outro. Amigos e família notaram antes mesmo de eu terminar o tratamento.</p>
+        <div class="test-author">
+          <div class="test-avatar">B</div>
+          <div><div class="test-name">Beatriz L.</div><div class="test-proc">Ortodontia</div></div>
+        </div>
+      </div>
+      <div class="test-card">
+        <div class="stars" style="color:#00C47A;">★★★★★</div>
+        <p class="test-text">Fui com medo do implante. Saí surpreso com a tranquilidade do procedimento. E o resultado ficou idêntico ao meu dente natural. Recomendo demais.</p>
+        <div class="test-author">
+          <div class="test-avatar">F</div>
+          <div><div class="test-name">Fernando A.</div><div class="test-proc">Implante Dentário</div></div>
+        </div>
+      </div>
+      <div class="test-card">
+        <div class="stars" style="color:#00C47A;">★★★★★</div>
+        <p class="test-text">Minha filha tinha medo de dentista. O Dr. Marcelo conquistou a confiança dela na primeira consulta. Tratamento impecável e muito humano.</p>
+        <div class="test-author">
+          <div class="test-avatar">G</div>
+          <div><div class="test-name">Graça M.</div><div class="test-proc">Ortodontia Infantil</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="dr-section" id="sobre">
+  <div class="dr-inner">
+    <div class="dr-photo">👨‍⚕️</div>
+    <div class="dr-content">
+      <div class="section-label">O especialista</div>
+      <h2>Dr. Marcelo Caetano — Ortodontia & Implantodontia</h2>
+      <p>Formado e especializado nas melhores instituições do Rio de Janeiro, com mais de 10 anos dedicados exclusivamente à ortodontia e implante dentário.</p>
+      <p>Atende em Ramos porque acredita que sorriso de qualidade não pode ser privilégio de quem mora no "lado nobre" da cidade.</p>
+      <div class="credentials">
+        <div class="credential">
+          <div class="cred-icon">🎓</div>
+          <div class="cred-text"><h4>Especialista em Ortodontia</h4><p>Pós-graduação reconhecida pelo CFO</p></div>
+        </div>
+        <div class="credential">
+          <div class="cred-icon">🏆</div>
+          <div class="cred-text"><h4>Especialista em Implantodontia</h4><p>Mais de 500 implantes realizados</p></div>
+        </div>
+        <div class="credential">
+          <div class="cred-icon">📱</div>
+          <div class="cred-text"><h4>Atendimento Humanizado</h4><p>Canal aberto no WhatsApp para dúvidas</p></div>
+        </div>
+      </div>
+      <a href="https://wa.me/5521989511977" class="btn-emerald">Agendar com o Dr. Marcelo →</a>
+    </div>
+  </div>
+</section>
+
+<section class="cta-wrap">
+  <h2>Pronto para transformar<br>o seu sorriso?</h2>
+  <p>Avaliação gratuita, sem compromisso. Fale com a gente agora.</p>
+  <div class="cta-row">
+    <a href="https://wa.me/5521989511977" class="btn-dark">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.138.564 4.139 1.543 5.875L.057 23.636a.5.5 0 00.609.609l5.759-1.487A11.946 11.946 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.8 9.8 0 01-5.034-1.384l-.36-.215-3.728.962.984-3.634-.235-.374A9.797 9.797 0 012.182 12C2.182 6.58 6.58 2.182 12 2.182c5.42 0 9.818 4.398 9.818 9.818 0 5.42-4.398 9.818-9.818 9.818z"/></svg>
+      WhatsApp — Agendar Agora
+    </a>
+    <a href="tel:5521989511977" class="btn-clear">📞 (21) 98951-1977</a>
+  </div>
+</section>
+
+<footer>
+  <div>
+    <div class="footer-logo">Dr. Marcelo <span>Caetano</span></div>
+    <p>Especialista em ortodontia e implante dentário. Atendendo em Ramos, Rio de Janeiro com qualidade e acessibilidade.</p>
+  </div>
+  <div>
+    <h4>Tratamentos</h4>
+    <ul>
+      <li><a href="#">Ortodontia</a></li>
+      <li><a href="#">Aparelho Transparente</a></li>
+      <li><a href="#">Implante Unitário</a></li>
+      <li><a href="#">All-on-4</a></li>
+    </ul>
+  </div>
+  <div>
+    <h4>Contato</h4>
+    <ul>
+      <li><a href="tel:5521989511977">(21) 98951-1977</a></li>
+      <li><a href="https://wa.me/5521989511977">WhatsApp</a></li>
+      <li><a href="#">Av. Brasil, 7971 - Ramos</a></li>
+      <li><a href="#">Rio de Janeiro · RJ</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <p>© 2025 Dr. Marcelo Caetano — Ortodontia & Implante. Todos os direitos reservados.</p>
+  <p>Site por <a href="#">EngeTech Reis</a></p>
+</div>
+
+<div class="chatbot-widget">
+  <div class="chat-window" id="chatWindow">
+    <div class="chat-header">
+      <div class="chat-dot"></div>
+      <div class="chat-header-info"><h4>Dr. Marcelo — Atendimento</h4><p>Resposta em minutos</p></div>
+    </div>
+    <div class="chat-messages">
+      <div class="chat-msg">Olá! 👋 Quer agendar uma avaliação gratuita de ortodontia ou implante?</div>
+    </div>
+    <div class="chat-options">
+      <button class="chat-opt" onclick="selectOpt(this)">📐 Quero corrigir meu sorriso (aparelho)</button>
+      <button class="chat-opt" onclick="selectOpt(this)">🦷 Preciso de implante dentário</button>
+      <button class="chat-opt" onclick="selectOpt(this)">📅 Agendar avaliação gratuita</button>
+    </div>
+  </div>
+  <div class="chat-bubble" onclick="toggleChat()">💬</div>
+</div>
+
+<script>
+  function toggleChat() { document.getElementById('chatWindow').classList.toggle('open'); }
+  function selectOpt(btn) { window.open('https://wa.me/5521989511977?text=' + encodeURIComponent('Olá Dr. Marcelo! ' + btn.textContent.trim()), '_blank'); }
+</script>
+</body>
+</html>

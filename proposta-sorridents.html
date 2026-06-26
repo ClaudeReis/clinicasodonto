@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>Proposta Exclusiva — Sorridents Bonsucesso | EngeTech Reis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --black: #07090F; --carbon: #0B111C; --surface: #121826; --border: #263142;
+      --cyan: #00D9FF; --violet: #7C4DFF; --blue: #2A72FF;
+      --white: #F4F4F0; --muted: #A8B0BD;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--black); color: var(--white); font-family: 'Sora', sans-serif; font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; max-width: 430px; margin: 0 auto; }
+    .brand-header { padding: 20px 24px 16px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid var(--border); background: var(--carbon); }
+    .brand-mark { width: 36px; height: 36px; background: linear-gradient(135deg, var(--cyan), var(--violet)); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-size: 13px; font-weight: 700; color: var(--black); }
+    .brand-name { font-family: 'Space Grotesk', sans-serif; font-size: 14px; font-weight: 600; color: var(--white); }
+    .brand-tag { font-size: 11px; color: var(--muted); }
+    .header-label { margin-left: auto; background: rgba(0,217,255,0.1); border: 1px solid rgba(0,217,255,0.3); color: var(--cyan); font-size: 10px; font-weight: 600; font-family: 'Space Grotesk', sans-serif; letter-spacing: 1.5px; text-transform: uppercase; padding: 4px 10px; border-radius: 4px; }
+    .screen { min-height: 100vh; padding: 32px 24px; display: flex; flex-direction: column; position: relative; }
+    .screen-1 { background: var(--black); border-bottom: 1px solid var(--border); }
+    .screen-2 { background: var(--carbon); border-bottom: 1px solid var(--border); }
+    .screen-3 { background: var(--black); min-height: unset; padding-bottom: 48px; }
+    .screen-num { font-family: 'Space Grotesk', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--cyan); margin-bottom: 28px; display: flex; align-items: center; gap: 10px; }
+    .screen-num::before { content: ''; width: 24px; height: 1px; background: var(--cyan); }
+    .diag-to { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; margin-bottom: 28px; display: flex; align-items: center; gap: 12px; }
+    .diag-to-icon { font-size: 24px; }
+    .diag-to-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; font-family: 'Space Grotesk', sans-serif; }
+    .diag-to-name { font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 600; color: var(--white); }
+    .headline { font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 700; line-height: 1.2; letter-spacing: -0.5px; margin-bottom: 20px; }
+    .headline .cyan { color: var(--cyan); }
+    .body-text { font-size: 15px; color: var(--muted); line-height: 1.75; margin-bottom: 28px; }
+    .body-text strong { color: var(--white); }
+    .comparison-block { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin-bottom: 28px; }
+    .comp-header { background: rgba(0,217,255,0.06); border-bottom: 1px solid var(--border); padding: 12px 18px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+    .comp-header span { font-family: 'Space Grotesk', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+    .comp-header .col-factor { color: var(--muted); }
+    .comp-header .col-them { color: var(--muted); }
+    .comp-header .col-you { color: var(--cyan); }
+    .comp-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; padding: 12px 18px; border-bottom: 1px solid var(--border); align-items: center; }
+    .comp-row:last-child { border-bottom: none; }
+    .comp-row .factor { font-size: 13px; color: var(--muted); }
+    .comp-row .them { font-size: 13px; font-weight: 600; color: #00C47A; text-align: center; }
+    .comp-row .you-bad { font-size: 13px; font-weight: 600; color: #FF4757; text-align: center; }
+    .comp-row .you-ok { font-size: 13px; font-weight: 600; color: var(--cyan); text-align: center; }
+    .diag-cards { display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px; }
+    .diag-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; display: flex; align-items: flex-start; gap: 14px; position: relative; }
+    .diag-card.bad { border-left: 3px solid #FF4757; }
+    .diag-card.ok { border-left: 3px solid var(--cyan); }
+    .diag-icon { font-size: 20px; flex-shrink: 0; margin-top: 2px; }
+    .diag-card h4 { font-family: 'Space Grotesk', sans-serif; font-size: 13px; font-weight: 700; color: var(--white); margin-bottom: 4px; }
+    .diag-card p { font-size: 13px; color: var(--muted); line-height: 1.5; }
+    .diag-badge { position: absolute; top: 12px; right: 14px; font-size: 10px; font-weight: 700; font-family: 'Space Grotesk', sans-serif; letter-spacing: 0.5px; padding: 3px 8px; border-radius: 4px; }
+    .badge-problem { background: rgba(255,71,87,0.15); color: #FF4757; }
+    .badge-ok { background: rgba(0,217,255,0.12); color: var(--cyan); }
+    .trigger-block { background: linear-gradient(135deg, rgba(0,217,255,0.08), rgba(42,114,255,0.08)); border: 1px solid rgba(0,217,255,0.2); border-radius: 12px; padding: 20px; margin-bottom: 28px; }
+    .trigger-block p { font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 500; line-height: 1.6; color: var(--white); }
+    .trigger-block span { color: var(--cyan); font-weight: 700; }
+    .scroll-hint { text-align: center; font-size: 12px; color: var(--muted); display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: auto; padding-top: 20px; animation: bounce 2s infinite; }
+    @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
+
+    /* SCREEN 2 */
+    .preview-badge { background: rgba(0,217,255,0.08); border: 1px solid rgba(0,217,255,0.25); border-radius: 8px; padding: 10px 14px; display: flex; align-items: center; gap: 10px; margin-bottom: 24px; }
+    .preview-dot { width: 8px; height: 8px; background: var(--cyan); border-radius: 50%; animation: pulse 1.5s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+    .preview-badge span { font-size: 12px; color: var(--cyan); font-weight: 600; font-family: 'Space Grotesk', sans-serif; letter-spacing: 0.5px; }
+    .mockup-box { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; margin-bottom: 24px; }
+    .mockup-bar { background: rgba(0,217,255,0.06); border-bottom: 1px solid var(--border); padding: 10px 14px; display: flex; align-items: center; gap: 8px; }
+    .mockup-dot { width: 8px; height: 8px; border-radius: 50%; }
+    .d1 { background: #FF5F57; } .d2 { background: #FEBC2E; } .d3 { background: #28C840; }
+    .mockup-url { font-family: 'Space Grotesk', sans-serif; font-size: 10px; color: var(--muted); margin-left: 8px; }
+    .mockup-preview { padding: 24px 20px; background: #F5F9F8; }
+    .mock-logo { font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 800; color: #006D6D; margin-bottom: 12px; }
+    .mock-h1 { font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 800; color: #0D2B2B; line-height: 1.2; margin-bottom: 8px; }
+    .mock-h1 em { color: #006D6D; font-style: normal; }
+    .mock-p { font-size: 12px; color: #5A7A7A; margin-bottom: 14px; line-height: 1.5; }
+    .mock-btn { background: #006D6D; color: white; padding: 10px 16px; font-size: 12px; font-weight: 700; font-family: 'Space Grotesk', sans-serif; border-radius: 6px; display: inline-block; }
+    .mock-ages { display: flex; gap: 6px; margin-top: 14px; flex-wrap: wrap; }
+    .mock-age { background: white; border: 1px solid #C5DDD9; color: #006D6D; padding: 4px 10px; font-size: 11px; font-weight: 600; border-radius: 20px; font-family: 'Space Grotesk', sans-serif; }
+    .what-you-get { display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px; }
+    .get-item { display: flex; align-items: flex-start; gap: 12px; }
+    .get-check { width: 20px; height: 20px; min-width: 20px; background: linear-gradient(135deg, var(--cyan), var(--blue)); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 10px; color: var(--black); font-weight: 700; margin-top: 2px; }
+    .get-item p { font-size: 14px; color: var(--white); line-height: 1.5; }
+    .get-item p strong { color: var(--cyan); }
+    .preview-link { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; text-decoration: none; transition: border-color 0.2s; margin-bottom: 12px; }
+    .preview-link:hover { border-color: var(--cyan); }
+    .preview-link-label { font-size: 12px; color: var(--muted); font-family: 'Space Grotesk', sans-serif; margin-bottom: 2px; }
+    .preview-link-text { font-size: 14px; font-weight: 600; color: var(--white); font-family: 'Space Grotesk', sans-serif; }
+
+    /* SCREEN 3 */
+    .offer-header { text-align: center; padding: 8px 0 32px; }
+    .offer-tag { background: rgba(124,77,255,0.15); border: 1px solid rgba(124,77,255,0.3); color: var(--violet); font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; padding: 5px 12px; border-radius: 4px; display: inline-block; margin-bottom: 16px; font-family: 'Space Grotesk', sans-serif; }
+    .offer-title { font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 700; line-height: 1.2; letter-spacing: -0.5px; margin-bottom: 12px; }
+    .offer-sub { font-size: 14px; color: var(--muted); }
+    .price-card { background: var(--surface); border: 1px solid var(--cyan); border-radius: 16px; padding: 24px 20px; margin-bottom: 20px; position: relative; overflow: hidden; }
+    .price-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--cyan), var(--violet)); }
+    .price-highlight { font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--cyan); font-family: 'Space Grotesk', sans-serif; margin-bottom: 16px; }
+    .price-includes { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
+    .price-item { font-size: 14px; color: var(--white); display: flex; align-items: center; gap: 8px; }
+    .price-item::before { content: '✦'; color: var(--cyan); font-size: 10px; }
+    .price-tag { background: linear-gradient(135deg, rgba(0,217,255,0.1), rgba(124,77,255,0.1)); border: 1px solid rgba(0,217,255,0.2); border-radius: 10px; padding: 16px; text-align: center; margin-bottom: 16px; }
+    .price-from { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+    .price-value { font-family: 'Space Grotesk', sans-serif; font-size: 36px; font-weight: 700; color: var(--white); }
+    .price-value span { font-size: 18px; color: var(--muted); }
+    .price-note { font-size: 11px; color: var(--muted); }
+    .triggers { display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px; }
+    .trigger-item { display: flex; align-items: flex-start; gap: 10px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+    .trigger-emoji { font-size: 18px; flex-shrink: 0; }
+    .trigger-item p { font-size: 13px; color: var(--muted); line-height: 1.5; }
+    .trigger-item p strong { color: var(--white); }
+    .urgency-bar { background: rgba(255,71,87,0.08); border: 1px solid rgba(255,71,87,0.2); border-radius: 10px; padding: 14px 16px; margin-bottom: 24px; text-align: center; }
+    .urgency-bar p { font-size: 13px; color: #FF6B78; font-weight: 500; font-family: 'Space Grotesk', sans-serif; }
+    .urgency-bar strong { color: #FF4757; }
+    .cta-block { display: flex; flex-direction: column; gap: 10px; }
+    .btn-primary { background: linear-gradient(135deg, var(--cyan), var(--blue)); color: var(--black); padding: 18px 20px; border-radius: 12px; font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 700; letter-spacing: 0.5px; text-decoration: none; text-align: center; display: flex; align-items: center; justify-content: center; gap: 8px; }
+    .btn-secondary { background: transparent; border: 1px solid var(--border); color: var(--muted); padding: 15px 20px; border-radius: 12px; font-family: 'Space Grotesk', sans-serif; font-size: 14px; font-weight: 500; text-decoration: none; text-align: center; display: block; }
+    .cta-note { font-size: 12px; color: var(--muted); text-align: center; margin-top: 8px; }
+    .footer-brand { padding: 24px; border-top: 1px solid var(--border); display: flex; align-items: center; gap: 10px; background: var(--carbon); }
+    .footer-tagline { font-size: 11px; color: var(--muted); margin-left: auto; text-align: right; }
+  </style>
+</head>
+<body>
+
+<div class="brand-header">
+  <div class="brand-mark">ER</div>
+  <div><div class="brand-name">EngeTech Reis</div><div class="brand-tag">Engenharia Digital</div></div>
+  <div class="header-label">Proposta Exclusiva</div>
+</div>
+
+<!-- SCREEN 1 -->
+<div class="screen screen-1">
+  <div class="screen-num">01 · Diagnóstico</div>
+  <div class="diag-to">
+    <span class="diag-to-icon">😁</span>
+    <div>
+      <div class="diag-to-label">Para</div>
+      <div class="diag-to-name">Sorridents — Bonsucesso</div>
+    </div>
+  </div>
+
+  <h1 class="headline">
+    A Sorridents tem<br>tudo para liderar.<br>
+    <span class="cyan">Clínicas menores<br>já estão na frente.</span>
+  </h1>
+
+  <p class="body-text">
+    A Sorridents é uma clínica completa de bairro — atende toda a família, tem estrutura real, equipe experiente. <strong>Mas clinicazinhas que abriram há dois anos já capturam mais pacientes online porque têm chatbot e site.</strong>
+  </p>
+
+  <div class="comparison-block">
+    <div class="comp-header">
+      <span class="col-factor">Fator</span>
+      <span class="col-them">Concorrente novo</span>
+      <span class="col-you">Sorridents</span>
+    </div>
+    <div class="comp-row">
+      <span class="factor">Site moderno</span>
+      <span class="them">✓ Sim</span>
+      <span class="you-bad">✗ Não</span>
+    </div>
+    <div class="comp-row">
+      <span class="factor">Chatbot WhatsApp</span>
+      <span class="them">✓ Sim</span>
+      <span class="you-bad">✗ Não</span>
+    </div>
+    <div class="comp-row">
+      <span class="factor">Agendamento online</span>
+      <span class="them">✓ 24h</span>
+      <span class="you-bad">✗ Só ligação</span>
+    </div>
+    <div class="comp-row">
+      <span class="factor">Experiência real</span>
+      <span class="them">Poucos anos</span>
+      <span class="you-ok">✓ Muito mais</span>
+    </div>
+    <div class="comp-row">
+      <span class="factor">Estrutura clínica</span>
+      <span class="them">Menor</span>
+      <span class="you-ok">✓ Completa</span>
+    </div>
+  </div>
+
+  <div class="diag-cards">
+    <div class="diag-card bad">
+      <span class="diag-icon">📲</span>
+      <div>
+        <h4>Paciente prefere agendar pelo celular</h4>
+        <p>78% dos pacientes hoje preferem agendar online ou por WhatsApp. Sem chatbot, quem liga e não atende vai para o vizinho que responde em segundos.</p>
+      </div>
+      <div class="diag-badge badge-problem">Perda diária</div>
+    </div>
+    <div class="diag-card bad">
+      <span class="diag-icon">🔍</span>
+      <div>
+        <h4>Sem site = experiência e estrutura invisíveis</h4>
+        <p>A Sorridents tem anos de atendimento, mas quem pesquisa online não encontra nada que comprove isso. A percepção de qualidade começa no digital.</p>
+      </div>
+      <div class="diag-badge badge-problem">Credibilidade</div>
+    </div>
+    <div class="diag-card ok">
+      <span class="diag-icon">👨‍👩‍👧‍👦</span>
+      <div>
+        <h4>Clínica completa de família = ticket alto por paciente</h4>
+        <p>Paciente traz filhos, cônjuge e pais. Uma família vale R$3.000–R$10.000 por ano. Esse LTV enorme justifica qualquer investimento em captação.</p>
+      </div>
+      <div class="diag-badge badge-ok">LTV alto</div>
+    </div>
+  </div>
+
+  <div class="trigger-block">
+    <p>A concorrência não é melhor que vocês. Ela só é <span>mais fácil de agendar</span>. Isso é 100% solucionável em 5 dias.</p>
+  </div>
+
+  <div class="scroll-hint">↓ O que construímos para a Sorridents</div>
+</div>
+
+<!-- SCREEN 2 -->
+<div class="screen screen-2">
+  <div class="screen-num">02 · A Solução</div>
+  <div class="preview-badge">
+    <div class="preview-dot"></div>
+    <span>Site completo de família pronto para aprovação</span>
+  </div>
+
+  <h2 style="font-family:'Space Grotesk',sans-serif;font-size:24px;font-weight:700;line-height:1.2;letter-spacing:-0.5px;margin-bottom:16px;">
+    Um site que <span style="color:var(--cyan);">converte toda a família</span> e mantém o paciente por anos
+  </h2>
+
+  <div class="mockup-box">
+    <div class="mockup-bar">
+      <div class="mockup-dot d1"></div><div class="mockup-dot d2"></div><div class="mockup-dot d3"></div>
+      <span class="mockup-url">sorridents.com.br · Preview</span>
+    </div>
+    <div class="mockup-preview">
+      <div class="mock-logo">Sorridents</div>
+      <div class="mock-h1">Para cada<br><em>sorriso da família.</em></div>
+      <p class="mock-p">Clínica odontológica completa em Bonsucesso. Atendemos bebês, crianças, adultos e idosos com carinho e excelência.</p>
+      <div class="mock-btn">Agendar consulta →</div>
+      <div class="mock-ages">
+        <div class="mock-age">Bebês</div><div class="mock-age">Crianças</div>
+        <div class="mock-age">Adultos</div><div class="mock-age">Idosos</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="what-you-get">
+    <div class="get-item">
+      <div class="get-check">✓</div>
+      <p><strong>Chatbot familiar</strong> — cada membro da família escolhe seu tratamento e agenda na hora, tudo pelo WhatsApp 24h</p>
+    </div>
+    <div class="get-item">
+      <div class="get-check">✓</div>
+      <p><strong>Página de cada especialidade</strong> — ortodontia infantil, clareamento, prótese, implante — cada uma com SEO específico</p>
+    </div>
+    <div class="get-item">
+      <div class="get-check">✓</div>
+      <p><strong>Tabela de horários online</strong> — paciente vê disponibilidade em tempo real e agenda sem precisar ligar</p>
+    </div>
+    <div class="get-item">
+      <div class="get-check">✓</div>
+      <p><strong>Seção "Por que somos diferentes"</strong> — comunicar a experiência e estrutura que diferencia de concorrentes novos</p>
+    </div>
+  </div>
+
+  <a href="sorridents-bonsucesso.html" class="preview-link">
+    <div>
+      <div class="preview-link-label">Ver protótipo completo</div>
+      <div class="preview-link-text">sorridents-bonsucesso.html →</div>
+    </div>
+    <span style="color:var(--cyan);font-size:18px;">↗</span>
+  </a>
+  <div class="scroll-hint">↓ Ver valores e próximos passos</div>
+</div>
+
+<!-- SCREEN 3 -->
+<div class="screen screen-3">
+  <div class="screen-num">03 · A Proposta</div>
+  <div class="offer-header">
+    <div class="offer-tag">Exclusivo para Sorridents</div>
+    <h2 class="offer-title">Site Familiar Completo + Chatbot de Agendamento</h2>
+    <p class="offer-sub">Para recuperar o espaço que a concorrência digital está tomando</p>
+  </div>
+
+  <div class="price-card">
+    <div class="price-highlight">✦ O que está incluso</div>
+    <div class="price-includes">
+      <div class="price-item">Site com página de cada especialidade (Ortodontia, Implante, Limpeza, Prótese...)</div>
+      <div class="price-item">Chatbot familiar: agendar por faixa etária e tratamento</div>
+      <div class="price-item">Tabela de horários de funcionamento visível</div>
+      <div class="price-item">Seção de diferenciais e anos de experiência</div>
+      <div class="price-item">SEO local otimizado para Bonsucesso</div>
+      <div class="price-item">Design responsivo mobile + desktop</div>
+      <div class="price-item">Hospedagem — primeiro ano incluso</div>
+    </div>
+    <div class="price-tag">
+      <div class="price-from">Investimento a partir de</div>
+      <div class="price-value"><span>R$</span> 1.600</div>
+      <div class="price-note">ou 2x de R$ 800 · Entrega em 5 dias úteis</div>
+    </div>
+    <p style="font-size:11px;color:var(--muted);text-align:center;">50% na aprovação · 50% na entrega</p>
+  </div>
+
+  <div class="triggers">
+    <div class="trigger-item">
+      <span class="trigger-emoji">👨‍👩‍👧</span>
+      <p><strong>Uma família = anos de receita.</strong> Capturar uma família com 4 membros gera R$3.000–R$8.000 em tratamentos por ano. O site se paga no primeiro agendamento.</p>
+    </div>
+    <div class="trigger-item">
+      <span class="trigger-emoji">⚡</span>
+      <p><strong>Em 5 dias vocês saem na frente.</strong> Enquanto a concorrência nova ainda não sabe o que é SEO, vocês combinam anos de experiência com tecnologia moderna.</p>
+    </div>
+    <div class="trigger-item">
+      <span class="trigger-emoji">🤖</span>
+      <p><strong>Chatbot agenda enquanto você atende.</strong> A recepcionista cuida de quem está dentro. O chatbot cuida de quem está chegando pelo celular. Sem perder nenhum dos dois.</p>
+    </div>
+  </div>
+
+  <div class="urgency-bar">
+    <p>Atendemos <strong>apenas 4 clínicas por mês</strong>. Há 2 vagas em julho — e outra clínica de Bonsucesso já pediu orçamento esta semana.</p>
+  </div>
+
+  <div class="cta-block">
+    <a href="https://wa.me/5521XXXXXXXXX?text=Oi+Reis%21+Sou+da+Sorridents+de+Bonsucesso+e+vi+a+proposta+do+site+familiar.+Tenho+interesse!" class="btn-primary">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.138.564 4.139 1.543 5.875L.057 23.636a.5.5 0 00.609.609l5.759-1.487A11.946 11.946 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.8 9.8 0 01-5.034-1.384l-.36-.215-3.728.962.984-3.634-.235-.374A9.797 9.797 0 012.182 12C2.182 6.58 6.58 2.182 12 2.182c5.42 0 9.818 4.398 9.818 9.818 0 5.42-4.398 9.818-9.818 9.818z"/></svg>
+      Quero liderar Bonsucesso novamente
+    </a>
+    <a href="sorridents-bonsucesso.html" class="btn-secondary">Ver protótipo do site →</a>
+    <p class="cta-note">Sem compromisso · Resposta em menos de 2h</p>
+  </div>
+</div>
+
+<div class="footer-brand">
+  <div class="brand-mark">ER</div>
+  <div><div class="brand-name">EngeTech Reis</div><div class="brand-tag">jonreisia@gmail.com</div></div>
+  <div class="footer-tagline">Design que atrai.<br>Código que estrutura.</div>
+</div>
+</body>
+</html>

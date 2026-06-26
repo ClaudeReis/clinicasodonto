@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SOS Dente Penha | Dentista 24 Horas — Emergência Agora</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --red: #C8102E;
+      --red-dark: #A00D24;
+      --red-light: #FFF0F2;
+      --black: #0A0A0A;
+      --dark: #141414;
+      --white: #FFFFFF;
+      --off: #F8F8F8;
+      --text: #1A1A1A;
+      --muted: #666;
+      --border: #E5E5E5;
+      --font-h: 'Oswald', Impact, sans-serif;
+      --font-b: 'Roboto', sans-serif;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--white); color: var(--text); font-family: var(--font-b); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+
+    /* EMERGENCY TOP BAR */
+    .emergency-bar {
+      background: var(--red);
+      color: white;
+      text-align: center;
+      padding: 10px 20px;
+      font-family: var(--font-h);
+      font-size: 16px;
+      letter-spacing: 1px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+    }
+    .emergency-bar .pulse {
+      width: 10px; height: 10px;
+      background: white;
+      border-radius: 50%;
+      animation: pulse 1.2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.7); }
+    }
+    .emergency-bar a { color: white; font-weight: 700; text-decoration: underline; }
+
+    /* NAV */
+    nav {
+      position: sticky; top: 0; left: 0; right: 0; z-index: 100;
+      background: var(--black);
+      padding: 0 60px; height: 68px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo { display: flex; align-items: center; gap: 12px; }
+    .nav-logo-icon {
+      width: 40px; height: 40px;
+      background: var(--red);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+    }
+    .nav-logo-text { font-family: var(--font-h); font-size: 20px; font-weight: 700; color: white; letter-spacing: 1px; }
+    .nav-logo-text span { color: var(--red); }
+    .nav-badge {
+      background: var(--red);
+      color: white;
+      font-family: var(--font-h);
+      font-size: 11px;
+      letter-spacing: 1px;
+      padding: 3px 10px;
+      border-radius: 2px;
+      animation: blink 2s infinite;
+    }
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.6; } }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a { color: rgba(255,255,255,0.6); font-size: 14px; text-decoration: none; font-family: var(--font-b); font-weight: 500; transition: color 0.2s; }
+    .nav-links a:hover { color: white; }
+    .nav-cta {
+      background: var(--red); color: white;
+      padding: 10px 22px;
+      font-family: var(--font-h); font-size: 14px; font-weight: 600; letter-spacing: 1px;
+      text-decoration: none; transition: background 0.2s;
+    }
+    .nav-cta:hover { background: var(--red-dark); }
+
+    /* HERO */
+    .hero {
+      background: var(--black);
+      padding: 80px 60px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '24H';
+      position: absolute;
+      right: -20px; top: 50%;
+      transform: translateY(-50%);
+      font-family: var(--font-h);
+      font-size: 400px; font-weight: 700;
+      color: rgba(255,255,255,0.02);
+      line-height: 1;
+      pointer-events: none;
+    }
+    .hero-eyebrow {
+      display: flex; align-items: center; gap: 10px;
+      margin-bottom: 24px;
+    }
+    .eyebrow-dot { width: 10px; height: 10px; background: var(--red); border-radius: 50%; animation: pulse 1.2s infinite; }
+    .eyebrow-text { font-family: var(--font-h); font-size: 14px; font-weight: 500; color: var(--red); letter-spacing: 2px; text-transform: uppercase; }
+    .hero h1 {
+      font-family: var(--font-h);
+      font-size: clamp(44px, 6vw, 80px);
+      font-weight: 700;
+      line-height: 1;
+      color: white;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+    .hero h1 .red { color: var(--red); }
+    .hero h1 .outline { -webkit-text-stroke: 2px white; color: transparent; }
+    .hero p { font-size: 17px; color: rgba(255,255,255,0.65); max-width: 460px; margin-bottom: 40px; line-height: 1.7; }
+    .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 40px; }
+    .btn-red {
+      background: var(--red); color: white;
+      padding: 16px 32px;
+      font-family: var(--font-h); font-size: 18px; letter-spacing: 1px;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 10px;
+      transition: background 0.2s;
+    }
+    .btn-red:hover { background: var(--red-dark); }
+    .btn-white-outline {
+      background: transparent; color: white; border: 2px solid rgba(255,255,255,0.4);
+      padding: 16px 32px;
+      font-family: var(--font-h); font-size: 16px; letter-spacing: 1px;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+      transition: all 0.2s;
+    }
+    .btn-white-outline:hover { border-color: white; }
+    .hero-trust { display: flex; gap: 28px; flex-wrap: wrap; }
+    .trust-chip {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 13px; color: rgba(255,255,255,0.5);
+    }
+    .trust-chip span { color: var(--red); font-size: 16px; }
+
+    /* HERO RIGHT */
+    .hero-right { position: relative; z-index: 2; }
+    .call-card {
+      background: white;
+      padding: 40px;
+      margin-bottom: 16px;
+      box-shadow: 0 0 0 1px rgba(200,16,46,0.3), 0 24px 64px rgba(200,16,46,0.2);
+    }
+    .call-card-header {
+      display: flex; align-items: center; gap: 14px; margin-bottom: 24px;
+    }
+    .call-icon {
+      width: 52px; height: 52px;
+      background: var(--red); color: white;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px;
+    }
+    .call-card h3 { font-family: var(--font-h); font-size: 22px; color: var(--text); }
+    .call-card .phone-num {
+      font-family: var(--font-h);
+      font-size: 36px; font-weight: 700; color: var(--red);
+      letter-spacing: 1px; display: block; margin-bottom: 8px;
+      text-decoration: none;
+    }
+    .call-card .phone-num:hover { color: var(--red-dark); }
+    .call-sub { font-size: 13px; color: var(--muted); margin-bottom: 24px; }
+    .wpp-btn {
+      display: flex; align-items: center; gap: 10px; justify-content: center;
+      background: #25D366; color: white;
+      padding: 14px 20px;
+      font-family: var(--font-h); font-size: 16px; font-weight: 600; letter-spacing: 0.5px;
+      text-decoration: none; width: 100%; transition: background 0.2s;
+    }
+    .wpp-btn:hover { background: #1da84d; }
+    .hero-stats-row {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+      background: rgba(255,255,255,0.1);
+    }
+    .h-stat {
+      background: var(--dark);
+      padding: 20px 16px; text-align: center;
+    }
+    .h-stat-num { font-family: var(--font-h); font-size: 28px; color: var(--red); display: block; }
+    .h-stat-label { font-size: 11px; color: rgba(255,255,255,0.45); text-transform: uppercase; letter-spacing: 0.5px; }
+
+    /* SERVIÇOS DE EMERGÊNCIA */
+    .emerg-services { padding: 80px 60px; background: var(--red); }
+    .emerg-services h2 {
+      font-family: var(--font-h); font-size: clamp(28px, 4vw, 52px); font-weight: 700;
+      color: white; letter-spacing: 1px; text-align: center; margin-bottom: 12px;
+    }
+    .emerg-services p { color: rgba(255,255,255,0.7); text-align: center; font-size: 16px; margin-bottom: 48px; }
+    .emerg-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .emerg-card {
+      background: rgba(0,0,0,0.25); border: 1px solid rgba(255,255,255,0.15);
+      padding: 28px 24px; text-align: center; transition: background 0.2s;
+    }
+    .emerg-card:hover { background: rgba(0,0,0,0.4); }
+    .emerg-icon { font-size: 36px; margin-bottom: 14px; display: block; }
+    .emerg-card h3 { font-family: var(--font-h); font-size: 17px; color: white; margin-bottom: 8px; }
+    .emerg-card p { font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.5; }
+
+    /* COMO FUNCIONA */
+    .how { padding: 100px 60px; background: var(--off); }
+    .how-inner { max-width: 1100px; margin: 0 auto; }
+    .section-eyebrow { font-family: var(--font-h); font-size: 12px; font-weight: 600; letter-spacing: 2px; color: var(--red); text-transform: uppercase; margin-bottom: 12px; display: flex; align-items: center; gap: 10px; }
+    .section-eyebrow::before { content: ''; width: 32px; height: 2px; background: var(--red); }
+    .section-title { font-family: var(--font-h); font-size: clamp(28px, 3.5vw, 48px); font-weight: 700; letter-spacing: 0.5px; color: var(--text); margin-bottom: 60px; }
+    .section-title span { color: var(--red); }
+    .how-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+    .how-step { position: relative; }
+    .step-num-large { font-family: var(--font-h); font-size: 80px; font-weight: 700; color: rgba(200,16,46,0.08); line-height: 1; margin-bottom: 16px; }
+    .how-step h3 { font-family: var(--font-h); font-size: 20px; color: var(--text); margin-bottom: 10px; letter-spacing: 0.5px; }
+    .how-step p { font-size: 15px; color: var(--muted); line-height: 1.7; }
+    .how-arrow { position: absolute; top: 40px; right: -24px; font-size: 28px; color: var(--red); opacity: 0.4; }
+
+    /* SERVIÇOS COMPLETOS */
+    .full-services { padding: 100px 60px; background: var(--white); }
+    .full-services-inner { max-width: 1100px; margin: 0 auto; }
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 60px; }
+    .service-card {
+      border: 2px solid var(--border); padding: 32px;
+      transition: all 0.25s; position: relative;
+    }
+    .service-card:hover { border-color: var(--red); transform: translateY(-4px); box-shadow: 0 12px 40px rgba(200,16,46,0.1); }
+    .service-card.urgent { border-color: var(--red); }
+    .urgent-tag {
+      position: absolute; top: 0; right: 0;
+      background: var(--red); color: white;
+      font-family: var(--font-h); font-size: 11px; letter-spacing: 1px;
+      padding: 4px 12px;
+    }
+    .service-icon { font-size: 36px; margin-bottom: 16px; display: block; }
+    .service-card h3 { font-family: var(--font-h); font-size: 19px; letter-spacing: 0.5px; margin-bottom: 10px; }
+    .service-card p { font-size: 14px; color: var(--muted); line-height: 1.6; margin-bottom: 20px; }
+    .service-link { color: var(--red); font-size: 13px; font-weight: 500; text-decoration: none; display: flex; align-items: center; gap: 6px; font-family: var(--font-b); }
+    .service-link:hover { color: var(--red-dark); }
+
+    /* DEPOIMENTOS */
+    .tests { padding: 80px 60px; background: var(--black); }
+    .tests-inner { max-width: 1100px; margin: 0 auto; }
+    .tests .section-eyebrow { color: var(--red); }
+    .tests .section-title { color: white; }
+    .tests-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 48px; }
+    .test-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); padding: 28px; }
+    .stars { color: #FF6B6B; font-size: 14px; letter-spacing: 2px; margin-bottom: 14px; }
+    .test-text { font-size: 14px; color: rgba(255,255,255,0.65); line-height: 1.7; margin-bottom: 20px; }
+    .test-author { display: flex; align-items: center; gap: 12px; }
+    .test-avatar { width: 40px; height: 40px; background: var(--red); display: flex; align-items: center; justify-content: center; font-family: var(--font-h); font-size: 16px; color: white; font-weight: 600; }
+    .test-name { font-weight: 500; font-size: 14px; color: white; font-family: var(--font-b); }
+    .test-proc { font-size: 11px; color: var(--red); }
+
+    /* CTA URGÊNCIA */
+    .cta-urgency {
+      background: var(--white); padding: 80px 60px;
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+      border-top: 4px solid var(--red);
+    }
+    .cta-urgency h2 { font-family: var(--font-h); font-size: clamp(32px, 5vw, 64px); font-weight: 700; letter-spacing: 1px; color: var(--text); margin-bottom: 12px; }
+    .cta-urgency h2 span { color: var(--red); }
+    .cta-urgency p { font-size: 17px; color: var(--muted); margin-bottom: 40px; max-width: 540px; }
+    .cta-row { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; margin-bottom: 24px; }
+    .cta-phone {
+      display: flex; align-items: center; gap: 12px;
+      background: var(--red); color: white;
+      padding: 18px 36px;
+      font-family: var(--font-h); font-size: 24px; font-weight: 700; letter-spacing: 1px;
+      text-decoration: none; transition: background 0.2s;
+    }
+    .cta-phone:hover { background: var(--red-dark); }
+    .cta-wpp {
+      display: flex; align-items: center; gap: 10px;
+      background: #25D366; color: white;
+      padding: 18px 36px;
+      font-family: var(--font-h); font-size: 20px; font-weight: 600; letter-spacing: 0.5px;
+      text-decoration: none; transition: background 0.2s;
+    }
+    .cta-wpp:hover { background: #1da84d; }
+    .cta-note { font-size: 13px; color: var(--muted); }
+
+    /* CHATBOT */
+    .chatbot-widget { position: fixed; bottom: 28px; right: 28px; z-index: 999; }
+    .chat-bubble { width: 64px; height: 64px; background: var(--red); display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 8px 32px rgba(200,16,46,0.5); font-size: 26px; transition: transform 0.2s; border-radius: 4px; }
+    .chat-bubble:hover { transform: scale(1.08); }
+    .chat-window { position: absolute; bottom: 76px; right: 0; width: 320px; background: white; border: 2px solid var(--red); display: none; flex-direction: column; box-shadow: 0 20px 60px rgba(200,16,46,0.2); }
+    .chat-window.open { display: flex; }
+    .chat-header { background: var(--red); color: white; padding: 16px 20px; display: flex; align-items: center; gap: 10px; }
+    .chat-pulse { width: 8px; height: 8px; background: white; border-radius: 50%; animation: pulse 1.2s infinite; }
+    .chat-header-text h4 { font-family: var(--font-h); font-size: 15px; letter-spacing: 0.5px; }
+    .chat-header-text p { font-size: 11px; opacity: 0.75; }
+    .chat-messages { padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+    .chat-msg { background: #FFF0F2; border-left: 3px solid var(--red); padding: 12px 16px; font-size: 13px; color: var(--text); line-height: 1.5; }
+    .chat-options { padding: 0 16px 16px; display: flex; flex-direction: column; gap: 8px; }
+    .chat-opt { background: white; border: 2px solid var(--red); color: var(--red); padding: 10px 14px; font-size: 13px; font-weight: 500; text-align: left; cursor: pointer; font-family: var(--font-b); transition: all 0.2s; }
+    .chat-opt:hover { background: var(--red); color: white; }
+
+    footer { background: var(--dark); border-top: 3px solid var(--red); padding: 60px; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 60px; }
+    .footer-logo-area .nav-logo-text { color: white; font-size: 20px; font-family: var(--font-h); margin-bottom: 12px; display: block; }
+    .footer-logo-area .nav-logo-text span { color: var(--red); }
+    footer p { font-size: 14px; color: rgba(255,255,255,0.45); line-height: 1.7; }
+    footer h4 { font-family: var(--font-h); font-size: 13px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: rgba(255,255,255,0.35); margin-bottom: 16px; }
+    footer ul { list-style: none; }
+    footer ul li { margin-bottom: 10px; }
+    footer ul li a { font-size: 14px; color: rgba(255,255,255,0.55); text-decoration: none; transition: color 0.2s; }
+    footer ul li a:hover { color: var(--red); }
+    .footer-bottom { background: rgba(0,0,0,0.4); padding: 20px 60px; display: flex; justify-content: space-between; align-items: center; }
+    .footer-bottom p { font-size: 12px; color: rgba(255,255,255,0.3); }
+    .footer-bottom a { color: var(--red); text-decoration: none; }
+
+    @media (max-width: 900px) {
+      .emergency-bar { font-size: 13px; gap: 10px; }
+      nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      .hero { padding: 60px 24px; grid-template-columns: 1fr; gap: 40px; }
+      .hero::before { display: none; }
+      .emerg-services { padding: 60px 24px; }
+      .emerg-grid { grid-template-columns: 1fr 1fr; }
+      .how { padding: 60px 24px; }
+      .how-steps { grid-template-columns: 1fr; }
+      .how-arrow { display: none; }
+      .full-services { padding: 60px 24px; }
+      .services-grid { grid-template-columns: 1fr; }
+      .tests { padding: 60px 24px; }
+      .tests-grid { grid-template-columns: 1fr; }
+      .cta-urgency { padding: 60px 24px; }
+      .cta-phone, .cta-wpp { font-size: 18px; padding: 16px 24px; }
+      footer { grid-template-columns: 1fr; padding: 40px 24px; gap: 32px; }
+      .footer-bottom { padding: 16px 24px; flex-direction: column; gap: 8px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="emergency-bar">
+  <div class="pulse"></div>
+  EMERGÊNCIA ODONTOLÓGICA — 24 HORAS — LIGUE AGORA: <a href="tel:552120513156">(21) 2051-3156</a>
+  <div class="pulse"></div>
+</div>
+
+<nav>
+  <div class="nav-logo">
+    <div class="nav-logo-icon">🦷</div>
+    <span class="nav-logo-text">SOS <span>Dente</span> Penha</span>
+    <span class="nav-badge">24H</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#emergencias">Emergências</a></li>
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#como-funciona">Como Funciona</a></li>
+  </ul>
+  <a href="tel:552120513156" class="nav-cta">🚨 Ligar Agora</a>
+</nav>
+
+<section class="hero">
+  <div>
+    <div class="hero-eyebrow">
+      <div class="eyebrow-dot"></div>
+      <span class="eyebrow-text">Aberto agora · Penha, Rio de Janeiro</span>
+    </div>
+    <h1>
+      <span class="red">Dor de dente</span><br>
+      não espera<br>
+      <span class="outline">amanhã</span>
+    </h1>
+    <p>Atendimento odontológico de emergência 24 horas na Penha. Dor, dente quebrado, inchaço — tratamos agora, sem fila, sem espera.</p>
+    <div class="hero-ctas">
+      <a href="tel:552120513156" class="btn-red">🚨 Ligar Agora — (21) 2051-3156</a>
+      <a href="https://wa.me/552120513156" class="btn-white-outline">WhatsApp →</a>
+    </div>
+    <div class="hero-trust">
+      <span class="trust-chip"><span>✓</span> Sem agendamento</span>
+      <span class="trust-chip"><span>✓</span> Atendemos todo dia</span>
+      <span class="trust-chip"><span>✓</span> Anestesia eficiente</span>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="call-card">
+      <div class="call-card-header">
+        <div class="call-icon">📞</div>
+        <h3>Ligue agora — atendemos na hora</h3>
+      </div>
+      <a href="tel:552120513156" class="phone-num">(21) 2051-3156</a>
+      <p class="call-sub">Disponível 24h — 7 dias por semana, incluindo feriados</p>
+      <a href="https://wa.me/552120513156?text=Preciso+de+atendimento+de+emerg%C3%AAncia" class="wpp-btn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.138.564 4.139 1.543 5.875L.057 23.636a.5.5 0 00.609.609l5.759-1.487A11.946 11.946 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.8 9.8 0 01-5.034-1.384l-.36-.215-3.728.962.984-3.634-.235-.374A9.797 9.797 0 012.182 12C2.182 6.58 6.58 2.182 12 2.182c5.42 0 9.818 4.398 9.818 9.818 0 5.42-4.398 9.818-9.818 9.818z"/></svg>
+        Chamar pelo WhatsApp
+      </a>
+    </div>
+    <div class="hero-stats-row">
+      <div class="h-stat"><span class="h-stat-num">24H</span><span class="h-stat-label">Todo dia</span></div>
+      <div class="h-stat"><span class="h-stat-num">30'</span><span class="h-stat-label">Tempo médio atend.</span></div>
+      <div class="h-stat"><span class="h-stat-num">+8K</span><span class="h-stat-label">Emergências resolvidas</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="emerg-services" id="emergencias">
+  <h2>Resolvemos agora, sem esperar</h2>
+  <p>Se você está com uma dessas situações, ligue imediatamente</p>
+  <div class="emerg-grid">
+    <div class="emerg-card"><span class="emerg-icon">😣</span><h3>Dor Aguda</h3><p>Dor de dente intensa que não passa. Não deixe piorar — venha agora.</p></div>
+    <div class="emerg-card"><span class="emerg-icon">🦷</span><h3>Dente Quebrado</h3><p>Acidente, queda, mordida forte. Tratamos na hora para salvar o dente.</p></div>
+    <div class="emerg-card"><span class="emerg-icon">😮‍💨</span><h3>Inchaço ou Abscesso</h3><p>Infecção que não pode esperar. Drenagem e antibiótico quando necessário.</p></div>
+    <div class="emerg-card"><span class="emerg-icon">🩸</span><h3>Sangramento</h3><p>Pós-extração, gengivite ou trauma. Controle imediato da situação.</p></div>
+  </div>
+</section>
+
+<section class="how" id="como-funciona">
+  <div class="how-inner">
+    <div class="section-eyebrow">Como funciona</div>
+    <h2 class="section-title">Chegar até nós é <span>simples assim</span></h2>
+    <div class="how-steps">
+      <div class="how-step">
+        <div class="step-num-large">01</div>
+        <h3>Ligue ou mande WhatsApp</h3>
+        <p>Disponíveis 24h. Diga o que está sentindo. Se for urgente, peça para ser atendido imediatamente.</p>
+        <div class="how-arrow">→</div>
+      </div>
+      <div class="how-step">
+        <div class="step-num-large">02</div>
+        <h3>Venha sem agendamento</h3>
+        <p>Endereço na Av. Montevideu, 1327 — Penha. Pode aparecer direto, sem marcar hora.</p>
+        <div class="how-arrow">→</div>
+      </div>
+      <div class="how-step">
+        <div class="step-num-large">03</div>
+        <h3>Atendimento imediato</h3>
+        <p>Avaliação, diagnóstico e tratamento de emergência. Você sai sem dor e com o problema resolvido.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="full-services" id="servicos">
+  <div class="full-services-inner">
+    <div class="section-eyebrow">Serviços</div>
+    <h2 class="section-title">Emergência e muito <span>mais</span></h2>
+    <div class="services-grid">
+      <div class="service-card urgent">
+        <span class="urgent-tag">EMERGÊNCIA 24H</span>
+        <span class="service-icon">🚨</span>
+        <h3>Atendimento de Urgência</h3>
+        <p>Dor, trauma, abscesso, dente quebrado. Resolvemos na hora — sem agendamento, sem espera.</p>
+        <a href="tel:552120513156" class="service-link">Ligar agora →</a>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">🔧</span>
+        <h3>Extração e Canal</h3>
+        <p>Extração simples e cirúrgica, tratamento de canal com anestesia moderna. Sem trauma.</p>
+        <a href="https://wa.me/552120513156" class="service-link">Saber mais →</a>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">🦷</span>
+        <h3>Restauração e Prótese</h3>
+        <p>Restauramos dentes quebrados e repomos dentes perdidos com materiais de qualidade.</p>
+        <a href="https://wa.me/552120513156" class="service-link">Saber mais →</a>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">✨</span>
+        <h3>Limpeza e Prevenção</h3>
+        <p>Profilaxia, remoção de tártaro e orientação de higiene. Prevenir é sempre melhor que remediar.</p>
+        <a href="https://wa.me/552120513156" class="service-link">Agendar →</a>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">💎</span>
+        <h3>Clareamento Dental</h3>
+        <p>Clareamento supervisionado com resultado seguro e duradouro. A sorriso que você queria.</p>
+        <a href="https://wa.me/552120513156" class="service-link">Saber mais →</a>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">🏥</span>
+        <h3>Consultas de Rotina</h3>
+        <p>Avaliação completa, diagnóstico e plano de tratamento. Sem fila de espera, sem burocracia.</p>
+        <a href="https://wa.me/552120513156" class="service-link">Agendar →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tests">
+  <div class="tests-inner">
+    <div class="section-eyebrow">Depoimentos</div>
+    <h2 class="section-title" style="color:white;">Quem nos procurou em emergência <span>voltou para o tratamento completo</span></h2>
+    <div class="tests-grid">
+      <div class="test-card">
+        <div class="stars">★★★★★</div>
+        <p class="test-text">Era meia-noite e minha filha estava com dor insuportável. O SOS Dente atendeu de imediato. Em menos de uma hora ela já estava sem dor. Salvaram minha noite.</p>
+        <div class="test-author"><div class="test-avatar">J</div><div><div class="test-name">Joselina P.</div><div class="test-proc">Emergência noturna</div></div></div>
+      </div>
+      <div class="test-card">
+        <div class="stars">★★★★★</div>
+        <p class="test-text">Quebrei o dente num final de semana. Liguei e fui atendido em 30 minutos. Fizeram o curativo e marcaram o tratamento definitivo. Atendimento nota 10.</p>
+        <div class="test-author"><div class="test-avatar">L</div><div><div class="test-name">Leandro F.</div><div class="test-proc">Dente fraturado</div></div></div>
+      </div>
+      <div class="test-card">
+        <div class="stars">★★★★★</div>
+        <p class="test-text">Fui em emergência e gostei tanto que hoje faço toda a manutenção aqui. Equipe excelente, espaço limpo e organizado. Recomendo muito a qualidade do atendimento.</p>
+        <div class="test-author"><div class="test-avatar">V</div><div><div class="test-name">Viviane S.</div><div class="test-proc">Paciente regular</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-urgency">
+  <h2>Está com dor <span>agora?</span></h2>
+  <p>Não espere piorar. Ligue agora e venha ser atendido — sem agendamento, sem fila, sem espera.</p>
+  <div class="cta-row">
+    <a href="tel:552120513156" class="cta-phone">🚨 (21) 2051-3156</a>
+    <a href="https://wa.me/552120513156?text=Preciso+de+atendimento+de+emerg%C3%AAncia" class="cta-wpp">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.138.564 4.139 1.543 5.875L.057 23.636a.5.5 0 00.609.609l5.759-1.487A11.946 11.946 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.8 9.8 0 01-5.034-1.384l-.36-.215-3.728.962.984-3.634-.235-.374A9.797 9.797 0 012.182 12C2.182 6.58 6.58 2.182 12 2.182c5.42 0 9.818 4.398 9.818 9.818 0 5.42-4.398 9.818-9.818 9.818z"/></svg>
+      WhatsApp Emergência
+    </a>
+  </div>
+  <p class="cta-note">Av. Montevideu, 1327 — Penha, Rio de Janeiro · Estacionamento disponível</p>
+</section>
+
+<footer>
+  <div class="footer-logo-area">
+    <span class="nav-logo-text">SOS <span>Dente</span> Penha</span>
+    <p>Emergência odontológica 24 horas na Penha, Rio de Janeiro. Atendemos sem agendamento todos os dias, incluindo feriados.</p>
+  </div>
+  <div>
+    <h4>Emergências</h4>
+    <ul>
+      <li><a href="#">Dor de dente</a></li>
+      <li><a href="#">Dente quebrado</a></li>
+      <li><a href="#">Abscesso</a></li>
+      <li><a href="#">Sangramento</a></li>
+    </ul>
+  </div>
+  <div>
+    <h4>Contato 24h</h4>
+    <ul>
+      <li><a href="tel:552120513156">(21) 2051-3156</a></li>
+      <li><a href="https://wa.me/552120513156">WhatsApp</a></li>
+      <li><a href="#">Av. Montevideu, 1327</a></li>
+      <li><a href="#">Penha · Rio de Janeiro · RJ</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <p>© 2025 SOS Dente Penha. Todos os direitos reservados.</p>
+  <p>Site por <a href="#">EngeTech Reis</a></p>
+</div>
+
+<div class="chatbot-widget">
+  <div class="chat-window" id="chatWindow">
+    <div class="chat-header">
+      <div class="chat-pulse"></div>
+      <div class="chat-header-text"><h4>🚨 SOS DENTE — ONLINE</h4><p>Atendimento imediato disponível</p></div>
+    </div>
+    <div class="chat-messages">
+      <div class="chat-msg">Está com dor ou emergência? Descreva o problema e te orientamos agora mesmo.</div>
+    </div>
+    <div class="chat-options">
+      <button class="chat-opt" onclick="selectOpt(this)">😣 Estou com dor agora</button>
+      <button class="chat-opt" onclick="selectOpt(this)">🦷 Meu dente quebrou / caiu</button>
+      <button class="chat-opt" onclick="selectOpt(this)">😮‍💨 Tenho inchaço ou abscesso</button>
+      <button class="chat-opt" onclick="selectOpt(this)">📅 Quero agendar consulta normal</button>
+    </div>
+  </div>
+  <div class="chat-bubble" onclick="toggleChat()">🚨</div>
+</div>
+
+<script>
+  function toggleChat() { document.getElementById('chatWindow').classList.toggle('open'); }
+  function selectOpt(btn) { window.open('https://wa.me/552120513156?text=' + encodeURIComponent('EMERGÊNCIA: ' + btn.textContent.trim()), '_blank'); }
+</script>
+</body>
+</html>
